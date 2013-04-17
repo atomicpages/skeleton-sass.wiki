@@ -15,7 +15,7 @@ Thankfully, installing SASS is very easy using Ruby Gems! Open Terminal or Comma
 
 **Windows**
 
-   gem install sass
+    gem install sass
 
 Several dependencies will be met as the installation runs. Don't worry, it should be done in a relatively short period of time.
 
