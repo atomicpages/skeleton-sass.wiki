@@ -13,11 +13,10 @@ Then the next step is to [install Compass](http://compass-style.org/install/).
 ## Installing Compass
 Thankfully, installing Compass is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
-**OS X and Linux**
-
+###### OS X and Linux
     $ sudo gem install compass
 
-**Windows**
+###### Windows
 
     gem install compass
 
@@ -50,7 +49,7 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux](https://help.ubuntu.com/community/UsingTheTerminal)
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
-**Terminal**
+###### Terminal
 
     # navigate to style.scss
     $ cd path/to/my/style.scss
@@ -58,7 +57,7 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
     # convert to css
     $ sass --update --compass style.scss:style.css
 
-**Windows**
+###### Windows Command Prompt
 
     :: navigate to style.scss
     cd path/to/my/style.scss
