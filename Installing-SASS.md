@@ -67,7 +67,7 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
     # convert to css
     $ sass --update style.scss:style.css
 
-###### Windows
+###### Windows Command Line
     :: navigate to style.scss
     cd path/to/my/style.scss
     
