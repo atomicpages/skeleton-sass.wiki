@@ -9,12 +9,10 @@ Then the next step is to install SASS.
 ## Installing SASS
 Thankfully, installing SASS is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
-**OS X and Linux**
-
+###### OS X and Linux
     $ sudo gem install sass
 
-**Windows**
-
+###### Windows
     gem install sass
 
 Several dependencies will be met as the installation runs. Don't worry, it should be done in a relatively short period of time.
@@ -62,16 +60,14 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux](https://help.ubuntu.com/community/UsingTheTerminal)
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
-**Terminal**
-
+###### Terminal
     # navigate to style.scss
     $ cd path/to/my/style.scss
     
     # convert to css
     $ sass --update style.scss:style.css
 
-**Windows**
-
+###### Windows
     :: navigate to style.scss
     cd path/to/my/style.scss
     
