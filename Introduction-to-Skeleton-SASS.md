@@ -19,7 +19,7 @@ To the best of my knowledge, there was no SASS transcription of this amazing res
 ## What does Skeleton SASS have to offer?
 Skeleton SASS is literally a SASS, SCSS, and Compass translation of Skeleton CSS with a few twists.
 
-### The Grid
+### The Code
 1. Conversion into SASS/SCSS syntax where necessary
 2. Use of `$variables`
 3. Use of `@mixins`
@@ -51,6 +51,26 @@ A single coherent file that houses default settings for the entire translation. 
 	// font vars
 	$fontSize: 14px; 											
 	$fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	$fontColor: #444; 
+	$fontColor: #444;
+
+#### The Grid
+Similar to Skeleton CSS and 960.gs, this grid is created on **math**. By math I literally mean math - you know, that high school algebra class you always dozed off in.
+
+Two simple calculations were made and two simple arithmetic sequences were created:
+
+* `a_n = column_width + ( column_width + gutter_width ( n - 1 ) )`
+* `a_n = ( n * 6.25 ) - 2`
+
+The first sequence requires explanation. Taking a look at [960.gs fixed grid](http://grids.heroku.com/grid.css?column_width=40&column_amount=16&gutter_width=20) we will see the following:
+
+* `column_width = 40px`
+* `column_amount = 16`
+* `gutter_width = 20px`
+
+Plugging all values into our equation and we have:
+
+* `a_n = column_width  + ( column_width + gutter_width ( 1 - 1 ) ) => 40px`
+* `a_n = column_width  + ( column_width + gutter_width ( 2 - 1 ) ) => 100px`
+* `a_n = column_width  + ( column_width + gutter_width ( 3 - 1 ) ) => 160px`
 
 1. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/CSS/Media_queries)
