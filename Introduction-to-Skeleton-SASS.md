@@ -1,0 +1,56 @@
+## Background
+As you know, Skeleton SASS is based off of Dave Gamache's [Skeleton](http://www.getskeleton.com/) CSS. Skeleton is similar to 960.gs except it is 100% responsive via the use of media queries.
+
+### What are Media Queries?
+Media queries, "consists of a media type and at least one expression that limits the style sheets' scope by using media features, such as width, height, and color." [1]
+
+### Why Skeleton?
+The 960 grid system is a true tested grid that is used by millions of websites across the world. After tinkering with Bootstrap, Gumby, and Foundation 3 I became tiresome of bloated frameworks that had many features I didn't need for responsive designs.
+
+#### Why I like Skeleton
+* It's lightweight (6270 bytes, 5173 bytes [compressed](http://refresh-sf.com/yui/))
+* It's easy to use
+* Packaged with minimal styling
+* Only requirement is importing or linking `skeleton.css`
+
+### Why Skeleton SASS?
+To the best of my knowledge, there was no SASS transcription of this amazing responsive grid available for SASS, SCSS, or Compass. I found myself relying more on CSS pre-processors rather than writing conventional CSS. Why not make it available to everyone?
+
+## What does Skeleton SASS have to offer?
+Skeleton SASS is literally a SASS, SCSS, and Compass translation of Skeleton CSS with a few twists.
+
+### The Grid
+1. Conversion into SASS/SCSS syntax where necessary
+2. Use of `$variables`
+3. Use of `@mixins`
+4. Use of `@functions`
+
+For consider:
+This little bit of code generates the entire grid without hassle.
+
+    // grid generation
+    @include grid($baseWidth);
+
+Use of nested-style syntax to easily discern parent-child relationships.
+
+	.clearfix, .row {
+		zoom: 1;
+		&:before, &:after {
+			content: "\0020";
+			display: block;
+			overflow: hidden;
+			visibility: hidden;
+			width: 0;
+			height: 0;
+		}
+		&:after { clear: both; }
+	}
+
+A single coherent file that houses default settings for the entire translation. This makes enables value editing to be easy rather than tedious.
+
+	// font vars
+	$fontSize: 14px; 											
+	$fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	$fontColor: #444; 
+
+1. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/CSS/Media_queries)
