@@ -1,8 +1,8 @@
 This page contains information of and relating to the custom functions in the `_functions.scss` and `_functions.sass` file. I'll be using the SCSS syntax for documentation and examples on this page. SASS data type reference can be viewed [here](http://sass-lang.com/docs/yardoc/file.SASS_REFERENCE.html#data_types).
 
-We only have two lovely functions for Skeleton SASS, one of which handles the conversion from an integer number to its English word.
+We only have **three** lovely functions for Skeleton SASS, two of which handles the conversion from an integer number to its English word.
 
-###### `getWordFromNum()`
+###### `getWordFromNum()` Deprecated since 1.3
 As mentioned before, this function converts a numeric value to its English word. Since SASS as a preprocessor lacks certain programming conventions like arrays (more importantly we only need a finite amount of columns before it becomes ridiculous) developing such a function that converts *any* number into its English word is unnecessary.
 
 	number getWordFromNum ( number $int )
@@ -47,6 +47,52 @@ As mentioned before, this function converts a numeric value to its English word.
 		} @else if $int == 29 { $res: "twenty-nine"
 		} @else if $int == 30 { $res: "thirty"
 		} @return $res;
+	}
+
+###### `numToString()`
+
+	string numToString ( number $int )
+	
+	/**
+	 * This function generates a number from 1 to 100 using SASS - amazing!
+	 * @param number $int; number to convert to English word
+	 * @return String
+	 */
+	@function numToString($int) {
+		$int: abs($int); // no nonnegative numbers
+		$number: "";
+		@if($int > 100) { // I'm sorry Dave; I can't let you do that.
+			$number: "No numbers past 100";
+		}
+		$temp: $int / 10;
+		$temp: floor($temp);
+		@if($int >= 1 and $int <= 100) {
+			@if($temp < 1) { // it's a one!
+				$number: nth($ones, $int % 10);
+			}
+			@if($temp == 1) { // in the teen range
+				// in the teen range
+				@if($int % 10 == 0) {
+					$number: "ten";
+				} @else {
+					$number: nth($teens, $int % 10);
+				}
+			}
+			@if($temp >= 2 and $temp <= 9) { // more than our teens
+				@if($int % 10 == 0) {
+					// means it's a number evenly divisible by 10
+					$number: nth($tens, $int / 10);
+				} @else {
+					$number: "#{nth($tens, floor($int / 10))}-#{nth($ones, $int % 10)}";
+				}
+			}
+			@if($temp == 10) { // this is the end...
+				$number: "one-hundred";
+			}
+		} @else {
+			$number: "Invalid parameter passed. Number must be between 1 and 100."
+		}
+		@return $number;
 	}
 
 The next function we have addresses an issue with the `unitless` function in SASS. According to [this GitHub issue](https://github.com/nex3/sass/issues/533) the `unitless` function does not actually strip the units. We have included this function for your convenience.
