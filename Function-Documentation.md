@@ -2,8 +2,8 @@ This page contains information of and relating to the custom functions in the `_
 
 We only have **three** lovely functions for Skeleton SASS, two of which handles the conversion from an integer number to its English word.
 
-###### `getWordFromNum()` Deprecated since 1.3
-As mentioned before, this function converts a numeric value to its English word. Since SASS as a preprocessor lacks certain programming conventions like arrays (more importantly we only need a finite amount of columns before it becomes ridiculous) developing such a function that converts *any* number into its English word is unnecessary.
+###### `getWordFromNum()` **Deprecated since 1.3**
+This function converts a number to its English word!
 
 	number getWordFromNum ( number $int )
 
@@ -50,6 +50,11 @@ As mentioned before, this function converts a numeric value to its English word.
 	}
 
 ###### `numToString()`
+This function converts a number to a string similar to the function above. Only difference is that this is waaayyyy smarter.
+
+	$ones: "one", "two", "three", "four", "five", "six", "seven", "eight", "nine";
+	$teens: "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen";
+	$tens: "", "twenty", "thirty", "fourty", "fifty", "sixty", "seventy", "eighty", "nintey";
 
 	string numToString ( number $int )
 	
