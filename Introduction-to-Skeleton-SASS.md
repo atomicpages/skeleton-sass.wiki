@@ -1,4 +1,4 @@
-## Background
+### Background
 As you know, Skeleton SASS is based off of Dave Gamache's [Skeleton](http://www.getskeleton.com/) CSS. Skeleton is similar to 960.gs except it is 100% responsive with the power of pure-CSS media queries.
 
 ### What are Media Queries?
