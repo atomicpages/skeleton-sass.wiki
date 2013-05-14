@@ -1,14 +1,12 @@
 ## What is Compass?
-"Compass is an open-source CSS Authoring Framework."
+> Compass is an open-source CSS Authoring Framework. [compass-style.org](http://compass-style.org/)
 
 Assuming you have installed:
 * [Ruby](http://www.ruby-lang.org/en/downloads/)
 * [Ruby Gems](http://rubygems.org/pages/download)
 * [SASS](https://github.com/atomicpages/skeleton-sass/wiki/Installing-SASS)
 
-Then the next step is to [install Compass](http://compass-style.org/install/).
-
-**Note:** if you are unsure about Ruby Gems then issue the `gem -v` command in Terminal or Command Prompt with Ruby.
+Then the next step is to [install Compass](http://compass-style.org/install/) if you wish to use the Compass component of Skeleton SASS. 
 
 ## Installing Compass
 Thankfully, installing Compass is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
@@ -17,10 +15,11 @@ Thankfully, installing Compass is very easy using Ruby Gems! Open Terminal or Co
     $ sudo gem install compass
 
 ###### Windows
+    C:\Users\John Doe>gem install compass
 
-    gem install compass
+**Note:** `$` and `C:\Users\John Doe>` are _**placeholders**_ and are **NOT** meant to be typed.
 
-Several dependencies will be met as the installation runs. Don't worry, it should be done in a relatively short period of time.
+Several dependencies will be met as the installation runs. Don't worry, it should be done in a relatively short period of time!
 
 ## Testing Compass
 Now that we have Compass installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to the command line.
@@ -40,9 +39,9 @@ Now that we have Compass installed let's test it! Copy & paste the following tex
 
 
 ### Using Compass at the command line
-Similar to SASS, Compass is easy to use at the command line. In the first case, we will be using SASS *with* the `--compass` option.
+Similar to SASS, Compass is easy to use at the command line. In the first case, we will be using SASS with the `--compass` option. Compass does come with it's very own executable, however, for the sake of testing we need not meddle with it.
 
-Now that we have our `style.scss` file we need to navigate to the directory where this is. If you're unfamiliar with directory traversal on your system we recommend these resources:
+Now that we have our `style.scss` file we need to navigate to the directory where this is. If you're unfamiliar with directory traversal on your system here are a few good resources to learning about basic BASH and Command Prompt techniques:
 
 * [OS X Terminal](http://mac.appstorm.net/how-to/utilities-how-to/how-to-use-terminal-the-basics/)
 * [Windows Command Prompt](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/)
@@ -50,7 +49,6 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
 ###### Terminal
-
     # navigate to style.scss
     $ cd path/to/my/style.scss
     
@@ -58,7 +56,6 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
     $ sass --update --compass style.scss:style.css
 
 ###### Windows Command Prompt
-
     :: navigate to style.scss
     cd path/to/my/style.scss
     
@@ -67,8 +64,8 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 
 Like magic Compass will convert your SASS script to a viable CSS file that a web browser can use to style web pages!
 
-### Using Compass Projecs
-The Compass executable does provide us with the ability to create predefined Compass projects that include a useful directory structure, configuration options, and more. Run `compass --help` in the command line for additional info.
+### Using the Compass Executable
+As mentioned previously, Compass does come with its own executable that we may wish to use. For additonal information on the command, simply issue `compass --help` at the command line. 
 
 ##### Creating a New Project
 Compass makes it easy to create a new project.
@@ -78,8 +75,8 @@ Compass makes it easy to create a new project.
     $ compass create demo
 
 ###### Windows
-    cd path/to/my/files
-    compass create demo
+    C:\Users\John Doe>cd path/to/my/files
+    C:\Users\John Doe>compass create demo
 
 Upon successful project creation you will see:
 
