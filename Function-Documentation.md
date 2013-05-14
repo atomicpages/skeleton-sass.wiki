@@ -1,6 +1,6 @@
 This page contains information of and relating to the custom functions in the `_functions.scss` and `_functions.sass` file. I'll be using the SCSS syntax for documentation and examples on this page. SASS data type reference can be viewed [here](http://sass-lang.com/docs/yardoc/file.SASS_REFERENCE.html#data_types).
 
-We only have **three** lovely functions for Skeleton SASS, two of which handles the conversion from an integer number to its English word.
+We only have **three** lovely functions for Skeleton SASS, two of which handle the conversion from an integer number to its English word. See below for additional information.
 
 ###### `getWordFromNum()` **Deprecated since 1.3**
 This function converts a number to its English word!
