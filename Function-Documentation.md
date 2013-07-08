@@ -10,6 +10,7 @@ This function converts a number to its English word!
 	/**
 	 * The function generates a English equivalent for a number passed in. Range is up to 30.
 	 * @param number $int; number to convert to English word
+	 * @deprecated 1.3
 	 * @return String
 	 */
 	
