@@ -68,11 +68,13 @@ Fixed grids are a little more tricky to deal with. Since fixed grids use a combi
 
 At this time, there is no easy interface to generate grids with. Although, we're working on such an application which will likely be available in the near future (as of 7/9/2013).
 
-Calculating fixed grids requires a small amount of number crunching. Let's run through two scenarios:
+Calculating fixed grids requires a small amount of number crunching. Here are the steps we need to take: 
+
+1. How wide is the content area? By default, it is 960px
+2. How many columns do you want? By default, it is 16
+3. What is the gutter width? By default it is 20px
+
+Let's run through two scenarios:
 
 1. 12-col Grid
 2. 20-col Grid
-
-#### 12-col Grid
-
-	// Desktop Calculation
