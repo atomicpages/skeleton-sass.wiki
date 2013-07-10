@@ -62,3 +62,17 @@ Here are some examples:
 ###### Alternative Notations
 	@include grid(false, true, false, false, 12); // desktop fluid
 	@include grid(null, true, null, null, 12); // tablet fluid
+
+### Fixed Grids
+Fixed grids are a little more tricky to deal with. Since fixed grids use a combination of width, column width, gutter width, and column count to generate the grid, we need to make adjustments on at least two values: column width and column count.
+
+At this time, there is no easy interface to generate grids with. Although, we're working on such an application which will likely be available in the near future (as of 7/9/2013).
+
+Calculating fixed grids requires a small amount of number crunching. Let's run through two scenarios:
+
+1. 12-col Grid
+2. 20-col Grid
+
+#### 12-col Grid
+
+	// Desktop Calculation
