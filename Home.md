@@ -42,25 +42,29 @@ This little bit of code generates the entire grid without hassle.
 
 Use of nested-style syntax to easily discern parent-child relationships.
 
-	.clearfix, .row {
-		zoom: 1;
-		&:before, &:after {
-			content: "\0020";
-			display: block;
-			overflow: hidden;
-			visibility: hidden;
-			width: 0;
-			height: 0;
-		}
-		&:after { clear: both; }
+```
+.clearfix, .row {
+	zoom: 1;
+	&:before, &:after {
+		content: "\0020";
+		display: block;
+		overflow: hidden;
+		visibility: hidden;
+		width: 0;
+		height: 0;
 	}
+	&:after { clear: both; }
+}
+```
 
 A single coherent file that houses default settings for the entire translation. Want to edit a value on a global level? Yes, please! Do so without wasting time searching through mountains of unorganized code and ambiguous variable names.
 
-	// font vars
-	$fontSize: 14px; 											
-	$fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	$fontColor: #444;
+```
+// font vars
+$fontSize: 14px; 											
+$fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$fontColor: #444;
+```
 
 #### The Grid
 The entire grid is a simple algorithm that generates the grid for you. If you want to learn more about how Skeleton SASS generates the grid, check out `_functions` file and the `_mixins` file.
