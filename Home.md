@@ -37,8 +37,10 @@ Additionally, Skeleton SASS provides you with flexibility in the smallest, light
 For consider:
 This little bit of code generates the entire grid without hassle.
 
-    // grid generation
-    @include grid($baseWidth);
+```
+// grid generation
+@include grid($baseWidth);
+```
 
 Use of nested-style syntax to easily discern parent-child relationships.
 
