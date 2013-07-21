@@ -6,8 +6,10 @@ To recap, the fluid grid is built on a system of percentages rather than pixels.
 #### Editing the Fluid Grid
 By default, our fluid grid is set to:
 
-	@include grid($baseWidth, true); // desktop fluid
-	@include grid($tabletWidth, true); // tablet fluid
+```
+@include grid($baseWidth, true); // desktop fluid
+@include grid($tabletWidth, true); // tablet fluid
+```
 
 Let's pick this apart:
 
@@ -16,7 +18,9 @@ Let's pick this apart:
 
 So how do we change the number of columns? Let's see the `grid` mixin documentation:
 
-	// grid ( [ number $width: 960px, [ bool $fluid: false, [ number $colWith: 40px, [ number $gutterWidth: 20px, [ number $colCount: 16 ] ] ] ] ] )
+```
+// grid ( [ number $width: 960px, [ bool $fluid: false, [ number $colWith: 40px, [ number $gutterWidth: 20px, [ number $colCount: 16 ] ] ] ] ] )
+```
 
 Whoa, that's a lot of parameters. Fret not, adjusting the number of columns is easy and can be done in two separate ways:
 
@@ -26,38 +30,48 @@ Whoa, that's a lot of parameters. Fret not, adjusting the number of columns is e
 ##### Editing the `_vars` partial
 Near the end of the `_vars` file you'll see:
 
-	// ------ CHANGE MAY CAUSE UNDESIRED RESULTS
-	$baseColCount: 			16; // number of cols to generate
+```
+// ------ CHANGE MAY CAUSE UNDESIRED RESULTS
+$baseColCount: 			16; // number of cols to generate
 
-	// media query dimensions
-	$tabletWidth: 			768px;
-	$mobilePortraitWidth: 	300px;
-	$mobileLandscapeWidth: 	420px;
+// media query dimensions
+$tabletWidth: 			768px;
+$mobilePortraitWidth: 	300px;
+$mobileLandscapeWidth: 	420px;
+```
 
 See that `$baseColCount` value? Change that to something like `12`, `20`, or another value that suits your needs.
 
 Once this is done, simple recompile `skeleton` with the updated mixins...
 
-	@include grid($baseWidth, true); // desktop fluid
-	@include grid($tabletWidth, true); // tablet fluid
+```
+@include grid($baseWidth, true); // desktop fluid
+@include grid($tabletWidth, true); // tablet fluid
+```
 
 ...and the rest is history!
 
 ##### Editing the `grids` mixin
 Editing the grids mixin is not as daunting as it may initially seem. Looking at the documentation, we can see there are a total of five parameters, all of which have default values. The general syntax we want to follow is this:
 
-	@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, INSERT_COL_COUNT_HERE); // desktop fluid
-	@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, INSERT_COL_COUNT_HERE); // tablet fluid
+```
+@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, INSERT_COL_COUNT_HERE); // desktop fluid
+@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, INSERT_COL_COUNT_HERE); // tablet fluid
+```
 
 Here are some examples:
 
 ###### 12-col Grid
-	@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, 12); // desktop fluid
-	@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, 12); // tablet fluid
+```
+@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, 12); // desktop fluid
+@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, 12); // tablet fluid
+```
 
 ###### 20-col Grid
-	@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, 20); // desktop fluid
-	@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, 20); // tablet fluid
+```
+@include grid($baseWidth, true, $baseColWidth, $baseGutterWidth, 20); // desktop fluid
+@include grid($tabletWidth, true, $baseColWidth, $baseGutterWidth, 20); // tablet fluid
+```
 
 ###### Alternative Notations
 	@include grid(false, true, false, false, 12); // desktop fluid
