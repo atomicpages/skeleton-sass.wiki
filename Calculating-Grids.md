@@ -74,8 +74,10 @@ Here are some examples:
 ```
 
 ###### Alternative Notations
-	@include grid(false, true, false, false, 12); // desktop fluid
-	@include grid(null, true, null, null, 12); // tablet fluid
+```
+@include grid(false, true, false, false, 12); // desktop fluid
+@include grid(null, true, null, null, 12); // tablet fluid
+```
 
 ### Fixed Grids
 Fixed grids are a little more tricky to deal with. Since fixed grids use a combination of width, column width, gutter width, and column count to generate the grid, we need to make adjustments on at least two values: column width and column count.
