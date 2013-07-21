@@ -46,7 +46,7 @@ Use of nested-style syntax to easily discern parent-child relationships.
 .clearfix, .row {
 	zoom: 1;
 	&:before, &:after {
-		content: "\0020";
+		content: "&#92;0020";
 		display: block;
 		overflow: hidden;
 		visibility: hidden;
