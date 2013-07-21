@@ -1,11 +1,13 @@
 This page contains information of and relating to the custom mixins in the `_mixins.scss` and `_mixins.sass` file. I'll be using the SCSS syntax for documentation and examples on this page. SASS data type reference can be viewed [here](http://sass-lang.com/docs/yardoc/file.SASS_REFERENCE.html#data_types).
 
 ### Compass & SASS
-The compass mixin file **depends** on `_functions.scss` and `_function.sass`.
+The compass mixin file **depends** on `_dependencies.scss` or `_dependencies.sass` (depending on your preferred style of syntax).
 
 ###### `@grid`
 
-The `@grid` mixin utilizes two "private" mixins to actually generate the fluid or fixed grids. See use below:
+The `@grid` mixin utilizes two "private" mixins to actually generate the fluid or fixed grids.
+
+**Note:** by "private" we simply mean that the mixin is prefixed with an underscore to indicate that it shoouldn't be used on its own. SASS has no access control so there is no real way to curb using this mixin directly.
 
 ```
 mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth = 40px [, number $gutterWidth = 20px [, number $colCount = 16]]]]  )
@@ -45,20 +47,19 @@ mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth =
 @include grid(1200px, false, 40px, 20px, 20); // creates a wide 20 column grid
 ```
 
-##### `@_fluidGrid`
-This is the first of the "private" mixins. SASS has no access control so there is no real way to prevent users from using this mixin directly. This mixin builds the fluid grid and only takes the parameters that it needs to actually build the grid. This reduces overhead when compiling to CSS and makes life easier when debugging.
+##### `_fluidGrid`
+This is the first of the private mixins. This mixin builds the fluid grid and only takes the parameters that it needs to actually build the grid. This reduces overhead when compiling to CSS and makes life easier when debugging.
 
 ```
-mixed @_fluidGrid ( number $colCount [, string $unit = "%"] )
+mixed _fluidGrid ( number $colCount [, string $unit = "%"] )
 
 /**
  * Mixin that creates the fluid grid
  * @param number $colCount number of columns to create
  * @param string $unit = "%"; the unit to append to the end of the width. This should never be changed.
  */
-@mixin _fluidGrid($unit, $colCount) {
+@mixin _fluidGrid($colCount, $unit: "%") { // generate the fluid grid
 	// override only for fluid
-	/* Overrides */
 	.container {
 		.column,
 		.columns {
@@ -72,24 +73,23 @@ mixed @_fluidGrid ( number $colCount [, string $unit = "%"] )
 	.container {
 		@for $i from 1 through $colCount {
 			@if ( $i == 1 ) {
-				.#{getWordFromNum($i)}.column,
-				.#{getWordFromNum($i)}.columns { width: ( ( 100 * $i ) / $colCount ) - 2#{$unit}; }
+				.#{numToString($i)}.column,
+				.#{numToString($i)}.columns { width: ( ( 100 * $i ) / $colCount ) - 2#{$unit}; }
 			} @else {
-				.#{getWordFromNum($i)}.columns { width: ( ( 100 * $i ) / $colCount ) - 2#{$unit}; }
+				.#{numToString($i)}.columns { width: ( ( 100 * $i ) / $colCount ) - 2#{$unit}; }
 			}
 		}
-		/* The Offsets */
-		@include _offset($unit, $colCount);
+		@include _offset($unit, $colCount, false);
 	}
 }
 ```
 
-##### `@_fixedGrid`
+##### `_fixedGrid`
 
-Like the `@_fluidGrid` mixin, the `@_fixedGrid` calculates a **fixed** grid. A fixed grid is simply one that relies on pixels (or other absolute units) opposed to percentages.
+Like the `_fluidGrid` mixin, the `_fixedGrid` calculates a **fixed** grid. A fixed grid is simply one that relies on pixels (or other absolute units) opposed to percentages.
 
 ```
-mixed @_fixedGrid ( number $width, number $colWidth, number $gutterWidth, number $colCount )
+mixed _fixedGrid ( number $width, number $colWidth, number $gutterWidth, number $colCount )
 
 /**
  * Mixin to create a fixed grid
