@@ -6,52 +6,54 @@ To paraphrase what the authors of SASS have told us, SASS is a lovely CSS pre-pr
 
 Let's see some SASS!
 
-	// using variables
-	$blue: #3bbfce;
-	$margin: 16px;
-	.content-navigation {
-		border-color: $blue;
-		color:
-		darken($blue, 9%);
-	}
-	.border {
-		padding: $margin / 2;
-		margin: $margin / 2;
-		border-color: $blue;
-	}
+```
+// using variables
+$blue: #3bbfce;
+$margin: 16px;
+.content-navigation {
+	border-color: $blue;
+	color:
+	darken($blue, 9%);
+}
+.border {
+	padding: $margin / 2;
+	margin: $margin / 2;
+	border-color: $blue;
+}
 
-	// nesting to mimic DOM
-	table.hl {
-		margin: 2em 0;
-		td.ln { text-align: right; }
-	}
+// nesting to mimic DOM
+table.hl {
+	margin: 2em 0;
+	td.ln { text-align: right; }
+}
 
-	li {
-		font: {
-			family: serif;
-			weight: bold;
-			size: 1.2em;
-		}
+li {
+	font: {
+		family: serif;
+		weight: bold;
+		size: 1.2em;
 	}
+}
 
-	// mixins
-	@mixin table-base {
-		th {
-			text-align: center;
-			font-weight: bold;
-		}
-		td, th { padding: 2px; }
+// mixins
+@mixin table-base {
+	th {
+		text-align: center;
+		font-weight: bold;
 	}
+	td, th { padding: 2px; }
+}
 
-	@mixin left($dist) {
-		float: left;
-		margin-left: $dist;
-	}
+@mixin left($dist) {
+	float: left;
+	margin-left: $dist;
+}
 
-	#data {
-		@include left(10px);
-		@include table-base;
-	}
+#data {
+	@include left(10px);
+	@include table-base;
+}
+```
 
 For a more comprehensive idea of what SASS offers (and more) here are some resources:
 * [SASS Tutorial on sass-lang.com](http://sass-lang.com/tutorial.html)
@@ -70,10 +72,14 @@ Then the next step is to install **SASS**.
 Thankfully, installing SASS is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
 ###### OS X, Linux, Unix
-    $ sudo gem install sass
+```
+$ sudo gem install sass
+```
 
 ###### Windows
-    C:\Users\John Doe> gem install sass
+```
+C:\Users\John Doe> gem install sass
+```
 
 **Note:** Both `$` and `C:\Users\John Doe>` are **_placeholders_** and are **not** meant to be typed.
 
@@ -82,35 +88,37 @@ Several dependencies will be met as the installation runs. Don't worry, it shoul
 ## Testing SASS
 Now that we have SASS installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to the command line.
 
-    // Code from sass-lang.com
-    // Variable Definitions
-    $page-width:    800px;
-    $sidebar-width: 200px;
-    $primary-color: #eeeeee;
+```
+// Code from sass-lang.com
+// Variable Definitions
+$page-width:    800px;
+$sidebar-width: 200px;
+$primary-color: #eeeeee;
 
-    // Global Attributes
-    body {
-        font: {
-            family: sans-serif;
-            size: 30em;
-            weight: bold;
-        }
-    }
+// Global Attributes
+body {
+	font: {
+		family: sans-serif;
+		size: 30em;
+		weight: bold;
+	}
+}
 
-    // Scoped Styles
-    #contents {
-        width: $page-width;
-        #sidebar {
-            float: right;
-            width: $sidebar-width;
-        }
-        #main {
-            width: $page-width - $sidebar-width;
-            background: $primary-color;
-            h2 { color: blue; }
-        }
-    }
-    #footer { height: 200px; }
+// Scoped Styles
+#contents {
+	width: $page-width;
+	#sidebar {
+		float: right;
+		width: $sidebar-width;
+	}
+	#main {
+		width: $page-width - $sidebar-width;
+		background: $primary-color;
+		h2 { color: blue; }
+	}
+}
+#footer { height: 200px; }
+```
 
 ### Using SASS at the command line
 Using SASS at the command line really isn't as daunting as one might think. The command is not shrouded in mystery and certainly doesn't spell out death if you accidentally issue an incorrect command - usually.
@@ -123,18 +131,22 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
 ###### Terminal
-    # navigate to style.scss
-    $ cd path/to/my/style.scss
-    
-    # convert to css
-    $ sass --update style.scss:style.css
+```
+# navigate to style.scss
+$ cd path/to/my/style.scss
+
+# convert to css
+$ sass --update style.scss:style.css
+```
 
 ###### Windows Command Line
-    :: navigate to style.scss
-    C:\Users\John Doe>cd path/to/my/style.scss
-    
-    :: convert to css
-    C:\Users\John Doe>sass --update style.scss:style.css
+```
+:: navigate to style.scss
+C:\Users\John Doe>cd path/to/my/style.scss
+
+:: convert to css
+C:\Users\John Doe>sass --update style.scss:style.css
+```
 
 **Note:** `#` and `::` are **_comments_** and are **NOT** meant to be typed.
 
@@ -146,6 +158,6 @@ For additional information about what options you have using the `sass` command,
 Command line, yuck! If this applies to you, then you're in luck! Two wonderful organizations have created friendly desktop applications to ease your pain!
 
 * [Scout (Windows & OS X; free)](http://mhs.github.io/scout-app/)
- * A contained Ruby and SASS environment
+	* A contained Ruby and SASS environment
 * [Compass.app (Windows, OS X, Linux; $10 USD )](http://compass.handlino.com/)
- * JRuby environment with JSASS
+	* JRuby environment with JSASS
