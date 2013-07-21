@@ -12,9 +12,8 @@ This document will be separated via function... Here is an example:
  * @param expected data type
  * Note on @param, if there are more than one possible expected data type the format will be (type1 | type2) where | is "or"
  */
- $myVar: null;
- ```
-
+$myVar: null;
+```
 ### Typography
 
 #### General Font Styles
