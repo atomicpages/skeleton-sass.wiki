@@ -7,9 +7,9 @@ The compass mixin file **depends** on `_dependencies.scss` or `_dependencies.sas
 
 The `@grid` mixin utilizes two "private" mixins to actually generate the fluid or fixed grids.
 
-**Note:** by "private" we simply mean that the mixin is prefixed with an underscore to indicate that it shoouldn't be used on its own. SASS has no access control so there is no real way to curb using this mixin directly.
+**Note:** by "private" we simply mean that the mixin is prefixed with an underscore to indicate that it shouldn't be used on its own. SASS has no access control so there is no real way to curb using this mixin directly.
 
-```
+```scss
 mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth = 40px [, number $gutterWidth = 20px [, number $colCount = 16]]]]  )
 
 /**
@@ -50,7 +50,7 @@ mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth =
 ##### `_fluidGrid`
 This is the first of the private mixins. This mixin builds the fluid grid and only takes the parameters that it needs to actually build the grid. This reduces overhead when compiling to CSS and makes life easier when debugging.
 
-```
+```scss
 mixed _fluidGrid ( number $colCount [, string $unit = "%"] )
 
 /**
@@ -88,7 +88,7 @@ mixed _fluidGrid ( number $colCount [, string $unit = "%"] )
 
 Like the `_fluidGrid` mixin, the `_fixedGrid` calculates a **fixed** grid. A fixed grid is simply one that relies on pixels (or other absolute units) opposed to percentages.
 
-```
+```scss
 mixed _fixedGrid ( number $width, number $colWidth, number $gutterWidth, number $colCount )
 
 /**
