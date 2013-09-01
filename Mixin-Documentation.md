@@ -39,8 +39,8 @@ mixed // grid ( [ number $width: 960px, [ bool $fluid: false, [  number $gutterW
 
 @include grid($baseWidth, true); // makes a fluid grid with default settings
 @include grid(92%, true); // makes a fluid grid with a .container width of 92%
-@include grid(960px, false, 60px, 20px, 12); // creates a 12 column grid
-@include grid(1200px, false, 40px, 20px, 20); // creates a wide 20 column grid
+@include grid(960px, false, 20px, 12); // creates a 12 column grid
+@include grid(1200px, false, 20px, 20); // creates a wide 20 column grid
 ```
 
 ##### `_fluidGrid`
