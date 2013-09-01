@@ -10,7 +10,7 @@ The `@grid` mixin utilizes two "private" mixins to actually generate the fluid o
 **Note:** by "private" we simply mean that the mixin is prefixed with an underscore to indicate that it shouldn't be used on its own. SASS has no access control so there is no real way to curb using this mixin directly.
 
 ```scss
-mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth = 40px [, number $gutterWidth = 20px [, number $colCount = 16]]]]  )
+mixed // grid ( [ number $width: 960px, [ bool $fluid: false, [  number $gutterWidth: 20px, [ number $colCount: 16 ] ] ] ] )
 
 /**
  * The grid mixin calculates and creates the grid based on three factors:
@@ -20,21 +20,17 @@ mixed @grid ( number $width = 960px [, bool $fluid = false [, number $colWidth =
  *
  * @param number $width = 960px; width of .container
  * @param bool $fluid = false; fluid grid or not?
- * @param number $colWidth = 40px; width of the column
  * @param number $gutterWidth = 40px; width of the gutter
  * @param number $colCount = 16; number of columns to create
  */
 
-@mixin grid($width: $baseWidth, $fluid: $isFluid, $colWidth: $baseColWidth, $gutterWidth: $baseGutterWidth, $colCount: $baseColCount) {
+@mixin grid($width: $baseWidth, $fluid: $isFluid, $gutterWidth: $baseGutterWidth, $colCount: $baseColCount) {
 	@if ( $fluid == true ) {
-		// and for you math heads... a_n = (6.25 * n) - 2
-		// where n is the iteration
-		@include _fluidGrid($unit, $colCount);
+		@include _fluidGrid($colCount);
 	} @else {
-		// and for you math heads... a_n = 40 + ( 60 ( n - 1 ) )
-		// where 40 = column width
-		// where 60 is the consistent difference between each column
-		// where n is the iteration
+		// we no longer need to set a value for $colWdith because it is generated dynamically right here!
+		// @see https://github.com/atomicpages/skeleton-sass/issues/7
+		$colWidth: ($width / $colCount) - $gutterWidth;
 		@include _fixedGrid($width, $colWidth, $gutterWidth, $colCount);
 	}
 }
