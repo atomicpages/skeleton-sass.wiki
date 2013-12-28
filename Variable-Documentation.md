@@ -14,6 +14,44 @@ This document will be separated via function... Here is an example:
  */
 $myVar: null;
 ```
+
+### Overriding Global Variables
+Overriding variables on a global level is easy to do with Sass. As it stands, Sass will see any two variables on a global level. For example:
+
+```
+$foo: "bar";
+@mixin bar($s: $foo) {
+    $foo: $s;
+    content: $foo;
+}
+body {
+    @include bar("this is a test");
+    content: $foo;
+}
+```
+
+With the result being:
+```
+body {
+     content: "this is a test";
+     content: "this is a test";
+}
+```
+
+Starting in Sass `3.3.x` the above convention will be **deprecated**. In order to specify a global variable, we need to include the `!global` flag after the name of the variable. ALthough this feature is not available in `3.2.x`, Skeleton Sass will incorporate this feature as soon as the stable release of `3.3.x` is available.
+
+```
+$foo: "bar";
+@mixin bar($s: $foo) {
+    $foo: $s !global; // specifies global $foo, not a local variable called $foo
+    content: $foo;
+}
+body {
+    @include bar("this is a test");
+    content: $foo;
+}
+```
+
 ### Typography
 
 #### General Font Styles
