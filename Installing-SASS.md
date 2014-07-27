@@ -1,10 +1,8 @@
-If you don't know what SASS then I will give you a brief introduction!
+> Sass is a meta-language on top of CSS that's used to describe the style of a document cleanly and structurally, with more power than flat CSS allows. Sass both provides a simpler, more elegant syntax for CSS and implements various features that are useful for creating manageable style sheets. [sass-lang.com](http://sass-lang.com/about.html)
 
-> Sass is a meta-language on top of CSS that's used to describe the style of a document cleanly and structurally, with more power than flat CSS allows. Sass both provides a simpler, more elegant syntax for CSS and implements various features that are useful for creating manageable stylesheets. [sass-lang.com](http://sass-lang.com/about.html)
+To paraphrase what the authors of Sass have told us, Sass is a lovely CSS pre-processor that allows for a more dynamic approach to writing style sheets. Sass incorporates basic elements from it's parent language Ruby. Sass offers things like variables, functions, control structures, and *mixins*. Mixins are similar to functions as we know them except they "return" properties, values, and sometimes entire selectors.
 
-To paraphrase what the authors of SASS have told us, SASS is a lovely CSS pre-processor that allows for a more dynamic approach to writing stylesheets. SASS incorporates basic elements from it's parent language Ruby. SASS offers things like variables, functions, control structures, and *mixins*. Mixins are similar to functions as we know them except they "return" properties, values, and sometimes entire selectors.
-
-Let's see some SASS!
+Let's see some Sass!
 
 ```
 // using variables
@@ -55,45 +53,49 @@ li {
 }
 ```
 
-For a more comprehensive idea of what SASS offers (and more) here are some resources:
-* [SASS Tutorial on sass-lang.com](http://sass-lang.com/tutorial.html)
-* [SASS Tutorials on the AtomicPages Blog](http://www.atomicpages.net/blog/category/sass/)
-* [SASS Tutorials on thesassway.com](http://thesassway.com/)
+To learn more about Sass, see the links below:
 
-Assuming you have installed:
-* [Ruby](http://www.ruby-lang.org/en/downloads/)
-* [Ruby Gems](http://rubygems.org/pages/download)
+* [Sass Tutorial on sass-lang.com](http://sass-lang.com/tutorial.html)
+* [Sass Tutorials on thesassway.com](http://thesassway.com/)
+* [Sass Tutorials on the AtomicPages Blog](http://www.atomicpages.net/blog/category/sass/)
 
-Then the next step is to install **SASS**.
+In order to install Sass, we need two things:
+
+1. [Ruby](http://www.ruby-lang.org/en/downloads/)
+2. [Ruby Gems](http://rubygems.org/pages/download)
+
+Once these are installed, we are ready to install Sass.
 
 **Note:** if you are unsure if you have Ruby Gems installed then issue the `gem -v` command in Terminal or Command Prompt with Ruby. If you see a result then you have it. If your OS complains then you don't and will need to [install it](http://rubygems.org/pages/download).
 
-## Installing SASS
-Thankfully, installing SASS is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
+## Installing Sass
+Thankfully, installing Sass is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
 ###### OS X, Linux, Unix
 ```
-$ sudo gem install sass
+sudo gem install sass
 ```
 
 ###### Windows
 ```
-C:\Users\John Doe> gem install sass
+gem install sass
 ```
 
-**Note:** Both `$` and `C:\Users\John Doe>` are **_placeholders_** and are **not** meant to be typed.
+We can ensure Sass has been installed successfully by running the following command in our console window:
 
-Several dependencies will be met as the installation runs. Don't worry, it should be done in a relatively short period of time.
+```
+sass -v
+```
 
-## Testing SASS
-Now that we have SASS installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to the command line.
+## Testing Sass
+Now that we have Sass installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to your console window.
 
 ```
 // Code from sass-lang.com
 // Variable Definitions
 $page-width:    800px;
 $sidebar-width: 200px;
-$primary-color: #eeeeee;
+$primary-color: #eee;
 
 // Global Attributes
 body {
@@ -120,9 +122,7 @@ body {
 #footer { height: 200px; }
 ```
 
-### Using SASS at the command line
-Using SASS at the command line really isn't as daunting as one might think. The command is not shrouded in mystery and certainly doesn't spell out death if you accidentally issue an incorrect command - usually.
-
+### Using Sass at the command line
 Now that we have our `style.scss` file we need to navigate to the directory where this is. If you're unfamiliar with directory traversal on your system here are a few good resources to learning about basic BASH and Command Prompt techniques:
 
 * [OS X Terminal](http://mac.appstorm.net/how-to/utilities-how-to/how-to-use-terminal-the-basics/)
@@ -150,14 +150,18 @@ C:\Users\John Doe>sass --update style.scss:style.css
 
 **Note:** `#` and `::` are **_comments_** and are **NOT** meant to be typed.
 
-Like magic SASS will convert your SASS script to a viable CSS file that a web browser can use to style web pages! So awesome!
+Congrats! You have written and compiled your first Sass script!
 
-For additional information about what options you have using the `sass` command, you can simply issue `sass --help` on Windows, Linux, OS X, or some other system to find out more.
+For additional information about what options you have using the `sass` command, run `sass --help` on in your console window.
 
 ## Hate Command Line?
-Command line, yuck! If this applies to you, then you're in luck! Two wonderful organizations have created friendly desktop applications to ease your pain!
+Do you hear command line and think, "yuck!" Good news! You have options:
 
-* [Scout (Windows & OS X; free)](http://mhs.github.io/scout-app/)
-	* A contained Ruby and SASS environment
-* [Compass.app (Windows, OS X, Linux; $10 USD )](http://compass.handlino.com/)
-	* JRuby environment with JSASS
+* [CodeKit &mdash; OS X (paid)](http://incident57.com/codekit/)
+* [Compass.app &mdash; OS X, Linux, Windows (paid, open source)](http://compass.kkbox.com/)
+* [Hammer &mdash; OS X (paid)](http://hammerformac.com/)
+* [Koala &mdash; OS X, Linux, Windows (free, open source)](http://koala-app.com/)
+* [LiveReload &mdash; OS X, Windows (paid, open source)](http://livereload.com/)
+* [Mixture &mdash; OS X, Windows (paid)](http://mixture.io/)
+* [Prepros &mdash; OS X, Windows (paid, open source)](http://alphapixels.com/prepros/)
+* [Scout &mdash; OS X, Windows (free, open source)](http://mhs.github.io/scout-app/)

@@ -1,203 +1,106 @@
-This page contains information of and relating to the variables used in **all** of the files. You may include this file in any child style (private or public) at any time using any valid SASS data type. SASS data type reference can be viewed [here](http://sass-lang.com/docs/yardoc/file.SASS_REFERENCE.html#data_types).
+Skeleton Sass 2 introduces many new things to the table as well as refining many things that Skeleton Sass 1 created. Variables are no exception and have been rethought completely.
 
-`_vars.scss` and `_vars.sass` are already documented well if I may say so myself. Alas, there is always room for clarification :)
+## Two Categories
+Skeleton Sass 2 has two distinct categories of variables &ndash; global and theme-scoped variables.
 
-This document will be separated via function... Here is an example:
+### Global Variables
+The global variables are found in `skeleton/core/_config.scss` and are the default settings for Skeleton Sass 2. Let's begin by taking a look at each global variable.
 
-#### Sample Variable Set
-```
-/**
- * Some description here
- * Some additional stuff here...
- * @param expected data type
- * Note on @param, if there are more than one possible expected data type the format will be (type1 | type2) where | is "or"
- */
-$myVar: null;
-```
+###### Backgrounds
+As it stands, Skeleton Sass 2 has only a single background variable that controls the color of the background on the `body` element.
 
-### Overriding Global Variables
-Overriding variables on a global level is easy to do with Sass. As it stands, Sass will see any two variables on a global level. For example:
+	$background-color: #fff !global; // default background color
+
+###### Configuration
+Skeleton Sass 2 introduces a some new players to the field and gives you better control when choosing your font unit of choice.
 
 ```
-$foo: "bar";
-@mixin bar($s: $foo) {
-    $foo: $s;
-    content: $foo;
-}
-body {
-    @include bar("this is a test");
-    content: $foo;
-}
+$use-rem: true !global; // use rem as default unit?
+$use-em: false !global; // use em as default unit?
+$use-percent: false !global; // use percentage as default unit?
+$use-px-fallback: true !global; // allow for pixel fall back
 ```
 
-With the result being:
-```
-body {
-     content: "this is a test";
-     content: "this is a test";
-}
-```
+* `$use-rem` uses [rem](http://snook.ca/archives/html_and_css/font-size-with-rem) units as a base rather than em units or absolute units like pixels.
+* `$use-em` uses [em](http://www.impressivewebs.com/understanding-em-units-css/) units as the default
+* `$use-percent` sets the default unit to percentages (a safe relative unit)
 
-Starting in Sass `3.3.x` the above convention will be **deprecated**. In order to specify a global variable, we need to include the `!global` flag after the name of the variable. ALthough this feature is not available in `3.2.x`, Skeleton Sass will incorporate this feature as soon as the stable release of `3.3.x` is available.
+Out of the box, Skeleton Sass 2 uses rem units for all relative units including, but not limited to, font sizes, margins, and padding. We can **disable** the use of rem, em, and percentages by setting these variables all to false. This will enable pixels as the base unit.
 
-```
-$foo: "bar";
-@mixin bar($s: $foo) {
-    $foo: $s !global; // specifies global $foo, not a local variable called $foo
-    content: $foo;
-}
-body {
-    @include bar("this is a test");
-    content: $foo;
-}
-```
+* `$use-px-fallback` allows us to use a pixel fallback for legacy browsers that may not support our fancy units like rem or em.
 
-### Typography
-
-#### General Font Styles
+###### Fonts
 
 ```
-/**
- * Adjusts the size of the font as used in base.sass and base.scss. All headings and other font sizes are calculated based on this single variable. Change here will result in changes for headings and other font sizes.
- * Any valid font unit will do (e.g. px, em, pt, %, etc)
- * @param number
- */
-$fontSize: 14px;
-
-/**
- * Same concept as above except these are GENERAL font families that will be used on elements like body and, by default, input fields.
- * @param list | string
- */
-$fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-/**
- * Again, same idea except this is the same thing as above except it's the color of the font.
- * @param color
- */
-$fontColor: #444;
+$font-size: 14px !global;  // default font size. Change here will adjust sizes across the board.
+$font-family: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif !global; // default fonts
+$heading-family: "Georgia", "Times New Roman", serif !global; // default heading (h1-h6) font
+$font-color: #444 !global;  // default font color
+$heading-color: #181818 !global; // default heading (h1-h6) color
+$form-font: $font-family !global; // default form font
 ```
 
-#### Form Font Styles
+* `$font-size` sets the font size and will influence all of the calculations across the framework. Although we specify these units as pixels, they will be converted automatically for us during compilation.
+* `$font-family` adjusts the family of font that is used by default. This is the font family used in the `body` element.
+* `$heading-family` stays true to the origins of Skeleton Sass 2. Change this variable to use a different font for headings.
+* `$font-color` adjusts the default font color specified in the `body` element.
+* `$heading-color` adjusts the default color used for all the headings
+* `$form-font` adjusts the font used with all the form elements that accept user input. By default, this font is the same as the `font-family`.
+
+###### Links
 
 ```
-/**
- * If you would like a custom form font, this is the place to do it! Enter a string or list and that's all you need to do. The value here will apply to the following elements:
- * * .button
- * * button
- * * input[type="submit"]
- * * input[type="reset"]
- * * input[type="button"]
- * * input[type="text"],
- * * input[type="password"]
- * * input[type="email"]
- * * input[type="search"]
- * * input[type="url"]
- * * input[type="tel"]
- * * textarea
- * * select
- * @param list | string
- */
-$formFont: $fontFamily;
+$link-color: #333 !global; // default link color
+$link-hover: #000 !global; // default link color on :hover
+$link-decoration: underline !global; // default link decoration
 ```
 
-#### Link/Anchor Styles
+* `$link-color` adjusts the link color. A change here will alter every link that is styled under the `a` element. If you have specific styles under a different selector, these styles will be overridden.
+* `$link-hover` adjusts the color when the user hovers on a link. A change here will alter every link that is styled under the `a` element. If you have specific styles under a different selector, these styles will be overridden.
+* `$link-decoration` adjusts whether or not all links have an underline by default or not. If `underline` is used, then all links will have an underline. If `none` is used, then all links will **not** have an underline on _any_ state unless you specify differently in your theme files.
+
+###### Grid
 
 ```
-/**
- * Hopefully the name is self-explanatory but this variable controls the default anchor/link color. If you change this variable then the color of your link will change.
- * @param color
- */
-$linkColor: #333;
-
-/**
- * Same idea as above except this is the color that will happen when you move your cursor over a link or anchor.
- * @param color
- */
-$linkHoverColor: #000;
-
-/**
- * Same idea as above but you must pass in a valid value for the text-decoration property.
- * @param string
- */
-$linkDecoration: underline;
+$is-fluid: false !global; // Change to true to enable the fluid grid
+$base-col-width: 40px !global; // The width of each columns
+$base-gutter-width: 20px !global; // The space between columns
+$base-col-count: 16 !global; // The number of columns
+$base-width: if($is-fluid, 98%, ($base-col-width + $base-gutter-width) * $base-col-count) !global; // Calculated
 ```
 
-#### Heading Styles
+* `$is-fluid` is a boolean (`true`/`false`) value that creates a fluid grid or a fixed grid.
+* `$base-col-width` is the width of the column. By default, this value is 40px. When a fluid grid is used, this number is not factored into the calculation.
+* `$base-gutter-width` is the width of the gutter, or margins on either side of the column. By default, we have a `20px` gutter width which means we have a `10px` of margins on left and right side of the column.
+* `$base-col-count` is the number of columns to generate. This is the most important number when generating any grid.
+* `$base-width` is the overall width of the `.container` element (the width of the grid). **Note:** this value is calculated automatically.
+
+###### Breakpoints
 
 ```
-/**
- * The font family that you wish ALL headings to be. By "headings" I mean h1-h6.
- * @param list | string
- */
-$headingFamily: "Georgia", "Times New Roman", serif;
-
-/**
- * Want a default color for those headings (h1 - h6)? Set that here!
- * @param color
- */
-$headingColor: #181818;
+$tablet-width: 768px !global; // the tablet width media query
+$mobile-portrait-width: 300px !global; // the mobile portrait media query
+$mobile-landscape-width: 420px !global; // the mobile landscape media query
+$mobile-fluid-width: 100%; // this value is not used with breakpoints, it is used in generating a fluid grid for mobile devices
 ```
 
-#### Grid Variables
+**Note:** these breakpoints are the _default_ in Skeleton Sass. It is best practice to let the content determine the breakpoints. We strongly recommend changing these values when appropriate.
+
+* `$tablet-width` acts as the width for `.container` when using a fixed grid and serves as a breakpoint for tablet and mobile devices
+* `$mobile-portrait-width` is the width of the `.container` when using a fixed layout
+* `$mobile-landscape-width` is the width if the `.container` when using a fixed layout. This variable also serves as a breakpoint for mobile devices in landscape mode **after** we add 60 to our current number:
+	* `@media only screen and (min-width: $mobile-landscape-width + 60) and (max-width: $tablet-width - 1)`
+* `$mobile-fluid-width` is the with of `.container` when we use a fluid layout
+
+###### Danger Zone
 
 ```
-/**
- * The width of the .container element. This element is the width of the page. All content will be inside this element so it is essentially the width of the page. Value can be a percentage or a pixel value only.
- * @param number
- */
-$baseWidth: 960px;
-
-/**
- * This variable is used in media query calculations. If you change the value of the width this value will not be changed. You may change this to a different value; however, you me see undesired results on your media queries as a result.
- * @param number
- */
-$baseWidthMQ: 960px;
-
-/**
- * This is the width of the column. You will need to change this value if you wish to use a different column count. Here are predefined values:
- * * 12 column = 60px
- * For additional information you can visit http://grids.heroku.com/
- * @param number
- */
-$baseColWidth: 40px;
-
-/**
- * The gutter width is the distance between columns on either side. This is used in the calculation of the grid and can usually be left at 20px.
- * @param number
- */
-$baseGutterWidth: 20px;
-
-/**
- * A true/false value that you may specify (by default) if you wish the grid to be fluid. If the grid is fluid then the column values will be replaced with percentages rather than absolute pixel widths. This is great if you want a fluid grid. For additional information on fluid grids check out our demo at http://atomicpages.github.io/skeleton-sass/
- * @param boolean
- */
-$isFluid: false;
+// ------ CHANGE MAY CAUSE UNDESIRED RESULTS
+$base-font-size: 10px !global; // the font size in the html element so we can use ems and rems in a friendly way
 ```
 
-#### Danger Zone
+Thankfully, we only have a single variable in our danger zone. `$base-font-size` is the home base for our relative font calculations. This font size is included in the `html` element (the root element in our [DOM](http://en.wikipedia.org/wiki/Document_Object_Model)). If you are unfamiliar with this usage then read on.
 
-```
-/**
- * Default value for the columns. You may change this setting but you will need to properly adjust the $baseColWidth value in order to correctly generate the grid. The only exception is if you wish to use nothing but a fluid grid, then you can safely change this value without a headache.
- * @param number
- */
-$baseColCount: 16;
+By default, most browsers don't have relative units setup in such a way that `1.2em` means a font with the same size as `12px`. If we set our default font size in the root of our DOM to `10px`, this means that for every child of our root, it will inherit a default font size of `10px`. This makes our conversion to relative units much easier. All of a sudden, `1em` is the same as `10px`, `240%` is the same as `24px`, and `1.4rem` is the same as `14px`.
 
-/**
- * The width of the tablet. This will change the media queries in the skeleton and layout files. It is recommended that you do NOT change this value.
- * @param number
- */
-$tabletWidth: 768px;
-
-/**
- *The width of the mobile portrait. This will change the media queries in the skeleton and layout files. It is recommended that you do NOT change this value.
- * @param number
- */
-$mobilePortraitWidth: 300px;
-
-/**
- * The width of the mobile landscape. This will change the media queries in the skeleton and layout files. It is recommended that you do NOT change this value.
- * @param number
- */
-$mobileLandscapeWidth: 420px;
-```
+You may change this variable if you wish. However, there will be changes to every style defined in `skeleton/themes/[theme]/_base.scss` (replacing `[theme]` with the name of the active theme) that uses the `relative` function (used 47 times).
