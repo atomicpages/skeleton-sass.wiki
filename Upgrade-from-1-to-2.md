@@ -84,7 +84,7 @@ Not a problem!
 3. Open `_vars.scss` located in `skeleton/themes/[theme]` (replacing `[theme]` with the name of your theme) and import your newly created file(s) in `_vars.scss` _before_ the variables you see in that file
 
 ##### Changes with Compass
-If you changed anything using Compass functions/mixins then all of those changes will need to be removed or you may install the latest alpha/beta builds of Compass 1 that supports Sass 3.3. View the built-in [functions](#)/[mixins](#) to see what is supported out of the box.
+If you changed anything using Compass functions/mixins then all of those changes will need to be removed or you may install the latest alpha/beta builds of Compass 1 that supports Sass 3.3. View the built-in [functions](https://github.com/atomicpages/skeleton-sass/wiki/Functions-List)/[mixins](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List) to see what is supported out of the box.
 
 ##### Changed with third party mixins/functions
 If these functions/mixins support Sass 3.3 (meaning they won't break if you use Sass 3.3) then migrate all changes under the `marrow` folder located in `skeleton/themes/[theme]` (replacing `[theme]` with the name of your theme).
@@ -96,7 +96,7 @@ If you've made any edits to `skeleton.scss` (the grid) then we have to ask ourse
 2. Are the edits major?
 
 ###### Minor edits
-If you found a few bugs in the version of Skeleton Sass 1, there's a good chance they were fixed in Skeleton Sass 2. We recommending [diffing](http://www.diffchecker.com/) `skeleton.scss` in Skeleton Sass 1 and `_skeleton.scss` located in `skeleton/themes/[theme]` (replacing `[theme]` with the name of your theme) in Skeleton Sass 2. 
+If you found a few bugs in the version of Skeleton Sass 1, there's a good chance they were fixed in Skeleton Sass 2. We recommending [diffing](http://www.diffchecker.com/) `skeleton.scss` in Skeleton Sass 1 and `_skeleton.scss` located in `skeleton/themes/[theme]` (replacing `[theme]` with the name of your theme) in Skeleton Sass 2.
 
 > If you find a bug that still exists in Skeleton Sass 2, please [submit a pull request with the patch](https://github.com/atomicpages/skeleton-sass).
 

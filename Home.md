@@ -4,7 +4,7 @@ Skeleton Sass is based off of Dave Gamache's [Skeleton](http://www.getskeleton.c
 Skeleton Sass is a Sass translation of Skeleton CSS with some extra goodies like fluid grids and themes. Skeleton Sass is here to help you rapidly develop websites that look awesome on any device.
 
 ### Goals of Skeleton Sass
-The goal of Skeleton Sass is to provide a simple experience during the initial stages of website development. Using Skeleton Sass, you are able to easily customize your grid to suit you needs (e.g. 12-column grid, 16-column grid, 20-column grid, grid with overall width of 1040px, 12-col fluid grid, etc). With Skeleton Sass 2 this process became even easier. With just a few variable changes and a quick compile, Skeleton Sass is ready to use. [Read more about Setting up Skeleton Sass 2.x for the first time](#)
+The goal of Skeleton Sass is to provide a simple experience during the initial stages of website development. Using Skeleton Sass, you are able to easily customize your grid to suit you needs (e.g. 12-column grid, 16-column grid, 20-column grid, grid with overall width of 1040px, 12-col fluid grid, etc). With Skeleton Sass 2 this process became even easier. With just a few variable changes and a quick compile, Skeleton Sass is ready to use. [Read more about Setting up Skeleton Sass 2.x for the first time](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-for-first-time-use)
 
 ### The Structure
 * `bin` a directory that contains various executables
