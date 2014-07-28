@@ -1,7 +1,7 @@
 Skeleton Sass requires minimal changes to ensure your local configurations, mixins, functions, etc are not modified when upgrading Skeleton Sass with bower.
 
 ## Installing Skeleton Sass with Bower
-Installing Skeleton Sass with bower is as easy as running a simple terminal command:
+Installing the latest release of Skeleton Sass with bower is as easy as running a simple terminal command:
 
 **Note:** [Click here to learn how to install bower](http://bower.io/#installing-bower)
 
