@@ -58,6 +58,38 @@ Github has released a handy app that is available to OS X and Windows. Download 
 
 Once the application has been installed, launch the application and follow the procedures to set it up.
 
-1. Open [the github page](https://github.com/atomicpages/skeleton-sass) in your browser (refresh the page if it's already open)
-2. Click on the "Clone in Desktop" button located near the bottom of the right sidebar
+* Open [the github page](https://github.com/atomicpages/skeleton-sass) in your browser (refresh the page if it's already open)
+* Click on the "Clone in Desktop" button located near the bottom of the right sidebar
 
+![](http://s28.postimg.org/ljaz5er31/Screen_Shot_2014_07_27_at_10_44_06_PM.png)
+
+* A dialog box will appear, asking if you wish to launch an external application. Press "Launch Application" and continue.
+
+![](http://s24.postimg.org/z3sst12f9/Screen_Shot_2014_07_27_at_10_44_40_PM.png)
+
+* Choose where the clone Skeleton Sass to you're ready for the next step!
+
+##### OS X/Windows using SourceTree
+1. Launch SourceTree and click on Clone/New in the upper left corner
+2. Either click the globe icon to search for Skeleton Sass ![](http://s29.postimg.org/nbviawvnb/Screen_Shot_2014_07_27_at_10_54_46_PM.png) or enter the clone url manually ![](http://s29.postimg.org/oprqjykaf/Screen_Shot_2014_07_27_at_10_54_55_PM.png)
+3. Set the destination path and then clone Skeleton Sass
+
+### Configuring Skeleton Sass
+Skeleton Sass 2 requires two _very_ simple steps to ensure that your hard work doesn't disappear when you update. There are two ways we can do this:
+
+1. Running `setup.rb`
+2. Manually
+
+##### Automated Setup
+We wrote a simply ruby script that does the hard work for you. Run `bin/setup.rb` in your console window to start the setup process. Follow the prompts and you will be notified when the setup is complete.
+
+###### A special note to Windows users
+If you have Ruby installed on your system then simply navigate to the `bin` directory and double click on `setup.rb`. Windows will automatically run the script for you and it will exit upon completion.
+
+##### Manual Setup
+The manual setup only requires easy four steps to complete.
+
+1. Navigate to the root of Skeleton Sass 2 and rename `skeleton_template.scss` to `skeleton.scss`
+2. In the same directory, rename `_MYconfig.scss` to something else (i.e. `_skeleton.config.scss`)
+3. Open `skeleton/core/_config.scss` and on the last line, uncomment `// @import "../../_MYconfig.scss";` and replace `_MYconfig.scss` with the new name of the global configuration file.
+4. Find your way back to the root of Skeleton Sass 2 and compile for the first time! You're ready to use Skeleton Sass 2!
