@@ -1,6 +1,3 @@
-Upgrade from Skeleton Sass 1 to Skeleton Sass 2
-===================================================
-
 As you many have notices, Skeleton Sass 2 differs greatly from Skeleton Sass 1. Among the changes include removal of Compass, Bourbon, and vanilla Sass versions of Skeleton Sass, mandatory dependency on Sass 3.3 and above, introduction of themes, introduction of updating, and many more features/fixes.
 
 ## Requirements
