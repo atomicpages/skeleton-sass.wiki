@@ -6,7 +6,8 @@ We can install Skeleton Sass 2 through a variety of ways:
 1. [Bower](http://bower.io/)
 2. [Sache](http://www.sache.in/)
 3. [Git](https://github.com/atomicpages/skeleton-sass)
-4. Manually
+4. [Rails Assets](https://rails-assets.org/)
+5. Manually
 
 #### Installing with Bower
 Installing the latest release of Skeleton Sass with bower is as easy as running a simple terminal command:
@@ -31,6 +32,17 @@ We have not personally dabbled in using Sache. However, if you are interested th
 
 #### Installing with Git
 Installing Skeleton Sass with git is very easy to do. If you don't have [git installed](http://git-scm.com/), be sure you have it available to your system. If you are unsure about whether or not you have git installed, [see this article](http://superuser.com/questions/347728/terminal-command-to-find-what-version-of-git-i-have-installed).
+
+##### Installing via a Gem with Rails Assets
+Start off by installing `gem 'bundler', '>= 1.8.4'` then add the following to your Gemfile.
+```
+source 'https://rails-assets.org' do
+  gem 'rails-assets-skeleton-sass'
+end
+```
+
+I'll autobuild the Gem from the Bower package and all you need to do is `require` the files. 
+
 
 ##### All Systems using the Console
 We can verify that we actually have git installed by running `git --version` in our console window.
@@ -85,6 +97,7 @@ We wrote a simply ruby script that does the hard work for you. Run `bin/setup.rb
 
 ###### A special note to Windows users
 If you have Ruby installed on your system then simply navigate to the `bin` directory and double click on `setup.rb`. Windows will automatically run the script for you and it will exit upon completion.
+
 
 ##### Manual Setup
 The manual setup only requires easy four steps to complete.
