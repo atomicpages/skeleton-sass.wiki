@@ -301,7 +301,7 @@ This page contains information of and relating to the variables used in **all** 
 This document will be separated via function... Here is an example:
 
 #### Sample Variable Set
-```
+```sass
 /**
  * Some description here
  * Some additional stuff here...
@@ -314,7 +314,7 @@ $myVar: null;
 ### Overriding Global Variables
 Overriding variables on a global level is easy to do with Sass. As it stands, Sass will see any two variables on a global level. For example:
 
-```
+```sass
 $foo: "bar";
 @mixin bar($s: $foo) {
     $foo: $s;
@@ -327,7 +327,8 @@ body {
 ```
 
 With the result being:
-```
+
+```sass
 body {
      content: "this is a test";
      content: "this is a test";
@@ -336,7 +337,7 @@ body {
 
 Starting in Sass `3.3.x` the above convention will be **deprecated**. In order to specify a global variable, we need to include the `!global` flag after the name of the variable. ALthough this feature is not available in `3.2.x`, Skeleton Sass will incorporate this feature as soon as the stable release of `3.3.x` is available.
 
-```
+```sass
 $foo: "bar";
 @mixin bar($s: $foo) {
     $foo: $s !global; // specifies global $foo, not a local variable called $foo
@@ -351,8 +352,7 @@ body {
 ### Typography
 
 #### General Font Styles
-
-```
+```sass
 /**
  * Adjusts the size of the font as used in base.sass and base.scss. All headings and other font sizes are calculated based on this single variable. Change here will result in changes for headings and other font sizes.
  * Any valid font unit will do (e.g. px, em, pt, %, etc)
@@ -375,7 +375,7 @@ $fontColor: #444;
 
 #### Form Font Styles
 
-```
+```sass
 /**
  * If you would like a custom form font, this is the place to do it! Enter a string or list and that's all you need to do. The value here will apply to the following elements:
  * * .button
@@ -398,7 +398,7 @@ $formFont: $fontFamily;
 
 #### Link/Anchor Styles
 
-```
+```sass
 /**
  * Hopefully the name is self-explanatory but this variable controls the default anchor/link color. If you change this variable then the color of your link will change.
  * @param color
@@ -420,7 +420,7 @@ $linkDecoration: underline;
 
 #### Heading Styles
 
-```
+```sass
 /**
  * The font family that you wish ALL headings to be. By "headings" I mean h1-h6.
  * @param list | string
@@ -436,7 +436,7 @@ $headingColor: #181818;
 
 #### Grid Variables
 
-```
+```sass
 /**
  * The width of the .container element. This element is the width of the page. All content will be inside this element so it is essentially the width of the page. Value can be a percentage or a pixel value only.
  * @param number
@@ -472,7 +472,7 @@ $isFluid: false;
 
 #### Danger Zone
 
-```
+```sass
 /**
  * Default value for the columns. You may change this setting but you will need to properly adjust the $baseColWidth value in order to correctly generate the grid. The only exception is if you wish to use nothing but a fluid grid, then you can safely change this value without a headache.
  * @param number
@@ -504,7 +504,7 @@ Setting up a fluid grid with Skeleton SASS is easy! Accomplishing this only take
 ### Step 1
 Currently with version 1.4.0, there is no way for the `.container` width to be dynamically adjusted. With that being said, we need to adjust that first and foremost. By default, I like to use `92%`. You may change it to a value that suits your needs. You may even leave it to the default `960px` if you wish!
 
-```
+```sass
 .container {
 	width: 92%; // CHANGE ME
 	margin: 0 auto;
@@ -523,7 +523,7 @@ Currently with version 1.4.0, there is no way for the `.container` width to be d
 ### Step 2
 Secondly, we need to change our `grid` mixin. Since our fluid grid operates on a system of percentages, width is not important.
 
-```
+```sass
 @include grid($baseWidth, true);
 ```
 
@@ -533,7 +533,7 @@ Since our first parameter is a width, we don't use it. We can change it to be so
 If you desire to change the tablet media query to a fluid grid, the process is just as easy! Just follow the same simple steps:
 
 ### Step 1
-```
+```sass
 .container {
 	width: $tabletWidth; // you may leave this or change it to a different percentage
 	.column, .columns {
@@ -556,7 +556,7 @@ If you desire to change the tablet media query to a fluid grid, the process is j
 ### Step 2
 Similar to our desktop adjustment, width is not important for our fluid grid.
 
-```
+```sass
 @include grid($tabletWidth, true); // fluid
 ```
 
