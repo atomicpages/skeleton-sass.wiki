@@ -37,14 +37,14 @@ Additionally, Skeleton SASS provides you with flexibility in the smallest, light
 For consider:
 This little bit of code generates the entire grid without hassle.
 
-```
+```sass
 // grid generation
 @include grid($baseWidth);
 ```
 
 Use of nested-style syntax to easily discern parent-child relationships.
 
-```
+```sass
 .clearfix, .row {
 	zoom: 1;
 	&:before, &:after {
@@ -61,7 +61,7 @@ Use of nested-style syntax to easily discern parent-child relationships.
 
 A single coherent file that houses default settings for the entire translation. Want to edit a value on a global level? Yes, please! Do so without wasting time searching through mountains of unorganized code and ambiguous variable names.
 
-```
+```sass
 // font vars
 $fontSize: 14px; 											
 $fontFamily: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -113,7 +113,7 @@ We only have **two** lovely functions for Skeleton SASS. See below for additiona
 ###### `numToString()`
 This function converts a number to its English word.
 
-```
+```sass
 string numToString ( number $int )
 	
 /**
@@ -163,7 +163,7 @@ string numToString ( number $int )
 ```
 The next function we have addresses an issue with the `unitless` function in SASS. According to [this GitHub issue](https://github.com/nex3/sass/issues/533) the `unitless` function does not actually strip the units. We have included this function for your convenience.
 
-```
+```sass
 number strip-units ( number $number )
 
 /**
@@ -189,7 +189,7 @@ The `@grid` mixin utilizes two "private" mixins to actually generate the fluid o
 
 **Note:** by "private" we simply mean that the mixin is prefixed with an underscore to indicate that it shouldn't be used on its own. SASS has no access control so there is no real way to curb using this mixin directly.
 
-```scss
+```sass
 mixed // grid ( [ number $width: 960px, [ bool $fluid: false, [  number $gutterWidth: 20px, [ number $colCount: 16 ] ] ] ] )
 
 /**
