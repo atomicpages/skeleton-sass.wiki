@@ -60,7 +60,7 @@ See `skeleton/themes/_skeleton.scss` and the grid sections for usage.
 #### `mobile-grid`
 This mixin calls another mixins that generates the mobile grids for various breakpoints.
 
-```
+```sass
 @mixin mobileGrid($width: $base-width, $isFluid: $is-fluid, $colCount: $base-col-count) {
 	@include _mobileGrid($width, $colCount, $isFluid);
 }
