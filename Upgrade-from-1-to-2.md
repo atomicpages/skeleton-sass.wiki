@@ -48,7 +48,7 @@ Once we have our shiny new theme created, let's begin by opening `skeleton/theme
 ###### Font sizes, line heights, and heading margins
 If you have changed any of the font-sizes:
 
-```
+```sass
 font-size: round($fontSize * 3.8333);
 line-height: round($fontSize * 4.1666);
 margin-bottom: round($fontSize * 1.1666);
@@ -56,7 +56,7 @@ margin-bottom: round($fontSize * 1.1666);
 
 you should change the number that the variable is multiplied by or by adjusting the value stored in the variable.
 
-```
+```sass
 @include font-size($font-size * 2.8333); // adjusted multiplier
 line-height: relative($font-size * 3.1666); // adjusted multiplier
 margin-bottom: relative($font-size * 1.3333); // adjusted multiplier
@@ -68,7 +68,7 @@ If you have any custom selectors that don't exist in Skeleton Sass 2, append the
 ###### Links &amp; anchors
 Any changes to variables should be values that are overridden in your global configuration file located in the root of Skeleton Sass 2. For example:
 
-```
+```sass
 // Editing _atomicpages.config.scss
 $link-color: #ccc;
 $link-hover: darken($link-color, 5%);
