@@ -5,13 +5,13 @@ Installing the latest release of Skeleton Sass with bower is as easy as running 
 
 **Note:** [Click here to learn how to install bower](http://bower.io/#installing-bower)
 
-```
+```bash
 bower install skeleton-sass
 ```
 
 Additionally, as of version 1.6.3, you can now install different versions from 1.6.3 and beyond by using the following syntax:
 
-```
+```bash
 bower install skeleton-sass#1.6.3
 bower install skeleton-sass#2.0.0-b11
 ```
@@ -27,7 +27,7 @@ If you have created your global configuration override file in the project root 
 ### Using a Custom Theme
 If you are using a custom theme, then the process is just as easy as above. Navigate to `bower_components/skeleton-sass/skeleton/themes/_loader.scss`. You should see the following:
 
-```
+```sass
 // Sphenoid is the default theme bundled with Skeleton Sass. Add your theme here!
 
 @import "sphenoid/vars";
