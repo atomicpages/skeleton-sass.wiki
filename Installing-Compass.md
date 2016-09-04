@@ -15,12 +15,12 @@ Then the next step is to [install Compass](http://compass-style.org/install/) if
 Thankfully, installing Compass is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
 ###### OS X and Linux
-```
+```bash
 $ sudo gem install compass
 ```
 
 ###### Windows
-```
+```batch
 C:\Users\John Doe>gem install compass
 ```
 
@@ -31,7 +31,7 @@ Several dependencies will be met as the installation runs. Don't worry, it shoul
 ## Testing Compass
 Now that we have Compass installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to the command line.
 
-```
+```sass
 @import "compass/css3";
 body {
 	background-color: #f0f9ff;
@@ -57,7 +57,7 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
 ###### Terminal
-```
+```bash
 # navigate to style.scss
 $ cd path/to/my/style.scss
 
@@ -66,7 +66,7 @@ $ sass --update --compass style.scss:style.css
 ```
 
 ###### Windows Command Prompt
-```
+```batch
 :: navigate to style.scss
 cd path/to/my/style.scss
 
@@ -83,20 +83,20 @@ As mentioned previously, Compass does come with its own executable that we may w
 Compass makes it easy to create a new project.
 
 ###### OS X / Linux
-```
+```bash
 $ cd path/to/my/files
 $ compass create demo
 ```
 
 ###### Windows
-```
+```batch
 C:\Users\John Doe>cd path/to/my/files
 C:\Users\John Doe>compass create demo
 ```
 
 Upon successful project creation you will see:
 
-```
+```bash
 directory demo/
 directory demo/sass/
 directory demo/stylesheets/
@@ -143,7 +143,7 @@ To import your new stylesheets add the following lines of HTML (or equivalent) t
 ###### Configuration
 In order to configure your compass project you need to edit the `config.rb` inside your project folder. By default you will see:
 
-```
+```ruby
 http_path = "/"
 css_dir = "stylesheets"
 sass_dir = "sass"
@@ -153,7 +153,7 @@ javascripts_dir = "javascripts"
 
 Other options to consider are:
 
-```
+```ruby
 output_style = :expanded
 line_comments = false
 ```
