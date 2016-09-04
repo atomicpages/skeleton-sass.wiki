@@ -14,13 +14,13 @@ Installing the latest release of Skeleton Sass with bower is as easy as running 
 
 **Note:** [Click here to learn how to install bower](http://bower.io/#installing-bower)
 
-```
+```bash
 bower install skeleton-sass
 ```
 
 Additionally, as of version 1.6.3, you can now install different versions from 1.6.3 and beyond by using the following syntax:
 
-```
+```bash
 bower install skeleton-sass#1.6.3
 bower install skeleton-sass#2.0.0-b11
 ```
@@ -35,13 +35,13 @@ Installing Skeleton Sass with git is very easy to do. If you don't have [git ins
 
 ##### Installing via a Gem with Rails Assets
 Start off by installing `gem 'bundler', '>= 1.8.4'` then add the following to your Gemfile.
-```
+```ruby
 source 'https://rails-assets.org' do
   gem 'rails-assets-skeleton-sass'
 end
 ```
 
-I'll autobuild the Gem from the Bower package and all you need to do is `require` the files. 
+I'll auto build the Gem from the Bower package and all you need to do is `require` the files. 
 
 
 ##### All Systems using the Console
