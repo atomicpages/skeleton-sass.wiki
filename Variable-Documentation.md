@@ -21,7 +21,7 @@ $use-rem: true !global; // use rem as default unit?
 $use-em: false !global; // use em as default unit?
 $use-percent: false !global; // use percentage as default unit?
 $use-px-fallback: true !global; // allow for pixel fall back
-```sass
+```
 
 * `$use-rem` uses [rem](http://snook.ca/archives/html_and_css/font-size-with-rem) units as a base rather than em units or absolute units like pixels.
 * `$use-em` uses [em](http://www.impressivewebs.com/understanding-em-units-css/) units as the default
