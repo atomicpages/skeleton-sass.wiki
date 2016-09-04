@@ -4,7 +4,7 @@ To paraphrase what the authors of Sass have told us, Sass is a lovely CSS pre-pr
 
 Let's see some Sass!
 
-```
+```sass
 // using variables
 $blue: #3bbfce;
 $margin: 16px;
@@ -72,25 +72,25 @@ Once these are installed, we are ready to install Sass.
 Thankfully, installing Sass is very easy using Ruby Gems! Open Terminal or Command Prompt with Ruby:
 
 ###### OS X, Linux, Unix
-```
+```bash
 sudo gem install sass
 ```
 
 ###### Windows
-```
+```batch
 gem install sass
 ```
 
 We can ensure Sass has been installed successfully by running the following command in our console window:
 
-```
+```bash
 sass -v
 ```
 
 ## Testing Sass
 Now that we have Sass installed let's test it! Copy & paste the following text into a file called `style.scss` and then return to your console window.
 
-```
+```sass
 // Code from sass-lang.com
 // Variable Definitions
 $page-width:    800px;
@@ -131,7 +131,7 @@ Now that we have our `style.scss` file we need to navigate to the directory wher
 * [Linux/Unix](http://www.ee.surrey.ac.uk/Teaching/Unix/unix1.html)
 
 ###### Terminal
-```
+```bash
 # navigate to style.scss
 $ cd path/to/my/style.scss
 
@@ -140,7 +140,7 @@ $ sass --update style.scss:style.css
 ```
 
 ###### Windows Command Line
-```
+```batch
 :: navigate to style.scss
 C:\Users\John Doe>cd path/to/my/style.scss
 
