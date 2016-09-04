@@ -11,7 +11,7 @@ Skeleton Sass comes with a few useful functions that help with various tasks. Be
 
 <a name="num-to-string"></a>
 
-```
+```sass
 @function numToString($int) {
 	// set up lists
 	$ones: "one", "two", "three", "four", "five", "six", "seven", "eight", "nine";
@@ -55,7 +55,7 @@ Skeleton Sass comes with a few useful functions that help with various tasks. Be
 ### `number strip-units ( number $number )`
 This function returns the number passed in without any units. Example usage is as follows:
 
-```
+```sass
 @function _calcRU($px, $base, $unit) {
 	$unit: quote($unit);
 
@@ -86,7 +86,7 @@ The example above comes from the `_calcRU` command in `skeleton/core/_dependenci
 ### `number em ( number $px, [ number $base: $base-font-size ] )`
 This function takes in an absolute unit (i.e. pixel) and returns an `em` relative unit. This functions should only be used when converting from a `px` to `em`. It has not been tested to work with other absolute units.
 
-```
+```sass
 body {
 	font-size: 12px;
 	font-size: em(12px); // should return 1.2em with the default settings
@@ -97,7 +97,7 @@ body {
 ### `number rem ( number $px, [ number $base: $base-font-size ] )`
 This function takes in an absolute unit (i.e. pixel) and returns a `rem` relative unit. This functions should only be used when converting from a `px` to `rem`. It has not been tested to work with other absolute units.
 
-```
+```sass
 body {
 	font-size: 12px;
 	font-size: rem(12px); // should return 1.2rem with the default settings
@@ -109,7 +109,7 @@ body {
 This function takes in an absolute unit (i.e. pixel) and returns a percent unit. This functions should only be used when converting from a `px` to percent. It has not been tested to work with other absolute units.
 
 
-```
+```sass
 body {
 	font-size: 12px;
 	font-size: percent(12px); // should return 120% with the default settings
@@ -120,7 +120,7 @@ body {
 ### `number relative ( number $size )`
 This function converts an absolute unit to a relative unit based on your global configuration settings. This functions should only be used when converting from a `px` to your chosen relative unit. It has not been tested to work with other absolute units.
 
-```
+```sass
 body { font-size: relative(12px); }
 ```
 
@@ -128,7 +128,7 @@ body { font-size: relative(12px); }
 ### `list triad ( color $color )`
 This function extends the built-in functions of Sass by allowing for triad colors to be calculated and returned as a list.
 
-```
+```sass
 pre {
 	$color: triad(#00FF00);
 	background-color: nth($color, 1); // returns #0000FF
@@ -141,7 +141,7 @@ pre {
 ### `list square ( color $color )`
 This functions extends the built-in functions of Sass by allowing for square colors to be calculated and returned as a list.
 
-```
+```sass
 foo {
 	$color: square(#00FF00);
 	content: nth(1, $color); // #007FFF
