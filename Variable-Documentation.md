@@ -9,7 +9,9 @@ The global variables are found in `skeleton/core/_config.scss` and are the defau
 ###### Backgrounds
 As it stands, Skeleton Sass 2 has only a single background variable that controls the color of the background on the `body` element.
 
-	$background-color: #fff !global; // default background color
+```sass
+$background-color: #fff !global; // default background color
+```
 
 ###### Configuration
 Skeleton Sass 2 introduces a some new players to the field and gives you better control when choosing your font unit of choice.
