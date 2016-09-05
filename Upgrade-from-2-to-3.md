@@ -149,3 +149,5 @@ Skeleton Sass 3 makes this easy as well! We can refactor our `loader` partial to
 ~~~
 
 <a name="clone"></a>
+### Cloning the Repo
+If you wish to not use a package manager, then you can clone the repo and manage the dependency yourself. This, however, will require a bit more work for Skeleton Sass 3 to work due to a limitation of Sass itself. In the event you're really interested, Sass determined imports via static analysis which means we can use functions returns, string concatenation, etc with imports.
