@@ -62,9 +62,7 @@ Once Skeleton Sass 3 has been installed, we're ready to migrate our files to a s
 │       │   ├── _config.scss
 │       │   ├── _loader.scss
 │       │   └── themes
-│       │       └── demo
-│       │           ├── _mixins.scss
-│       │           └── _vars.scss
+│       │       └── MY_THEME/
 │       └── skeleton.scss
 └
 ~~~
@@ -74,27 +72,80 @@ Inside of your `source` directory create a `sass` directory. Inside of the `sour
 * `skeleton.scss` copy and paste your old `skeleton.scss` contents into this file
 * `skeleton/` this is the new home of all your skeleton changes
 
-Inside of `source/sass/skeleton/` directory, create two files:
+**Note:** run this script as an alternative
+
+~~~bash
+# Use on Unix/Linux Systems or Windows with a terminal emulator (e.g. Cygwin, etc.)
+mkdir -p source/sass/skeleton/themes/MY_THEME # change MY_THEME accordingly
+cd source/sass
+touch skeleton.scss skeleton/_config.scss skeleton/_loader.scss
+~~~
+
+Inside of `source/sass/skeleton/` directory, create two files and the following directory:
 
 * `_config.scss`
      * Add this as the first line of the file
 
-     ~~~sass
+     ~~~scss
      @import "../../../bower_components/skeleton-sass/skeleton/core/config"; // change path accordingly
      ~~~
      * Copy and paste the contents of `_MYProjectConfig.scss` below the first line (excluding any extra imports)
 * `_loader.scss`
      * Import the `config` partial we just created as the first line of the new `loader` partial
 
-     ~~~sass
+     ~~~scss
      @import "config"; // importing config override
      ~~~
      * The rest of the importing will need to wait until we've migrated the theme changes over
+* `themes/` this is where your themes will live
 
-~~~bash
-mkdir -p source/sass/skeleton/themes/MY_THEME
-cd source/sass
-touch skeleton.scss skeleton/_config.scss skeleton/_loader.scss
+Inside of `source/sass/skeleton/themes` copy and paste the themes files here as they were in Skeleton Sass 2. At the end we should have something like this:
+
+~~~
+.
+├── bower.json
+├── bower_components
+│   ├── normalize.scss
+│   └── skeleton-sass
+├── source
+│   └── sass
+│       ├── skeleton
+│       │   ├── _config.scss
+│       │   ├── _loader.scss
+│       │   └── themes
+│       │       └── MY_THEME/ // theme files are truncated
+│       └── skeleton.scss
+└
+~~~
+
+where `MY_THEME` is the name of your theme directory
+
+Now, we need to come back and modify the `loader` partial to include the remainder of our theme imports. Here's a better look at what we need to do:
+
+~~~scss
+@import "config"; // importing config override
+
+// import theme overrides and extras
+@import "themes/MY_THEME/vars";
+@import "themes/MY_THEME/base";
+@import "themes/MY_THEME/skeleton";
+~~~
+
+###### But wait! I'm using one of the default grids!
+Skeleton Sass 3 makes this easy as well! We can refactor our `loader` partial to use a shipped grid instead:
+
+~~~scss
+@import "config"; // importing config override
+
+// import default theme variables for grid or declare all grid changes in your own vars partial and remove this import
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/vars";
+
+// import theme overrides and extras
+@import "themes/MY_THEME/vars";
+@import "themes/MY_THEME/base";
+
+// import default grid
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
 ~~~
 
 <a name="clone"></a>
