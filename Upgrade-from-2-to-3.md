@@ -24,7 +24,7 @@ First and foremost, if any edits were made to the core of Skeleton Sass 2, these
 Any themes created with Skeleton Sass 2 can easily be moved over to Skeleton Sass 3! Back up the following:
 
 * `_MYProjectConfig.scss`
-* `skeleton.scss`
+* `skeleton.scss` (the former `skeleton_template.scss` file)
 * `skeleton/themes/MyTheme1`
 * `skeleton/themes/_loader.scss`
 
@@ -41,6 +41,8 @@ Change your Skeleton Sass version in bower as follows:
 ...
 ~~~
 
+**Note:** Skeleton Sass 3 includes a dependency of [`normalize-scss`](https://github.com/JohnAlbin/normalize-scss/)
+
 and then from command line run:
 
 ~~~bash
@@ -48,7 +50,7 @@ cd path/to/project/
 bower update
 ~~~
 
-Once Skeleton Sass 3 has been installed, we're ready to migrate our files to a separate directory. For the purposes of this we'll be following this file structure:
+Once Skeleton Sass 3 has been installed, we're ready to migrate our backed up files to a separate directory. For the purposes of this guide we'll assume this project structure:
 
 ~~~
 .
@@ -69,7 +71,7 @@ Once Skeleton Sass 3 has been installed, we're ready to migrate our files to a s
 
 Inside of your `source` directory create a `sass` directory. Inside of the `source/sass` directory create the following:
 
-* `skeleton.scss` copy and paste your old `skeleton.scss` contents into this file
+* `skeleton.scss` copy and paste your old `skeleton.scss` contents into this new file
 * `skeleton/` this is the new home of all your skeleton changes
 
 **Note:** run this script as an alternative
