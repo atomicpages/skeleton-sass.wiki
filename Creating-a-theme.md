@@ -83,12 +83,24 @@ This can be done two ways:
 
      `app/source/sass/skeleton/_loader.scss`
 
-     ~~~sass
+     ~~~scss
      // ...
      // 4. import default theme styles
      @import "themes/my_theme/base";
      @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
      ~~~
+
+2. Create a `_base.scss` file in `app/source/sass/skeleton/themes/my_theme` and modify your `_loader.scss` file to resemble this:
+
+   ~~~scss
+     // ...
+     // 4. import default theme styles
+     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
+     @import "themes/my_theme/base";
+     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
+     ~~~
+
+     **Note:** This assumes you are not _overriding_ base styles. Although, this would work for overriding styles, it will lead to clutter in your compiled `skeleton.css` file.
 
 ### How do I create my own base styles?
 Base styles are the dressings of a website. The base styles defined in each theme are the set of styles that dress components like navigation bars, body text, preformatted text, etc. Often, we'll want to grid capability of Skeleton Sass, but wish to use our own base styles. This can be done several ways. Let's look at some use cases:
@@ -107,5 +119,44 @@ Base styles are the dressings of a website. The base styles defined in each them
           * Good for big changes
 
 ### How do I use a customized Skeleton Sass grid?
+Using a customized Skeleton Sass grid is often as simple as changing the variables either in `_config.scss` or your theme's `_vars.scss`. See the [Mixins API](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List#grid) for additional documentation on using the `@grid` mixin.
+
+In the event the core Skeleton Sass grid is lacking something you need, the best path to take can vary dramatically. This can range from encapsulating the shipped `@grid` mixin into your own global or theme-scoped mixin<sup><small><a href="#overriding_mixins">1</a></small></sup> to a complete rewrite. These issues are often need to be handled on a case-by-case basis. Feel free to open an [issue](https://github.com/atomicpages/skeleton-sass/issues) with a **question tag**.
 
 ### How do I use another TPL grid with Skeleton Sass base styles? (e.g. Neat, Bootstrap, etc.)
+Skeleton Sass lacking something that another TPL has? First and foremost, feel free to implement the feature in Skeleton Sass and submit a [pull request](https://github.com/atomicpages/skeleton-sass/pulls)!
+
+Don't feel like it's a good fit for Skeleton Sass? No worries, we'll trust your instincts! Integrating TPLs into Skeleton Sass 3 is easy. Simply include the TPL in the `_loader.scss` file if you plan to use within your Skeleton Sass theme. If it's something totally separate like a different grid system then you can remove the grid reference in `_loader.scss`:
+
+~~~scss
+// 5. import default theme styles
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
+// @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton"; // remove me
+~~~
+
+From there you can add your grid as you see fit outside of the `skeleton/` directory.
+
+### How do I additional TPLs into my theme?
+Common things we might want to add to our themes are things like font awesome, extra base styles for JS components, etc. All of these things can be added very easily in your `_loader.scss` partial.
+
+~~~scss
+// 6. import extras to be used in skeleton.scss
+@import "../../../bower_components/font-awesome/scss/font-awesome";
+~~~
+
+From there, we have access to these items inside of `app/source/sass/skeleton/skeleton.scss`. Need this stuff inside of your theme? Add it as a theme dependency!
+
+~~~scss
+// 1. import theme dependencies
+@import "../../../bower_components/normalize-scss/sass/normalize/import-now";
+@import "../../../bower_components/font-awesome/scss/font-awesome";
+~~~
+
+<a name="overriding_mixins"></a>
+### How to Override core mixins/functions?
+Unfortunately, Sass 3.4 provides no way to overload/override mixins or functions. The best we can do is to define our own mixins/functions with a similar name do one of two things:
+
+1. Call the underlying mixin/functions you wish to override and append/modify output
+2. Replicate the logic of the core mixin/function and make changes. Update references to use the new mixin/function in:
+     1. `_base.scss` your base styles and/or
+     2. `_skeleton.scss` your grid
