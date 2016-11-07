@@ -66,18 +66,18 @@ With Skeleton Sass 3 there are a myriad of ways you can integrate the platform i
 For the purposes of this guide, we'll assume the following app structure:
 
 * `app/`
-     * `source/`
-          * `images/`
-          * `js/`
-          * `sass/`
-               * `skeleton/`
-                    * `themes/`
-                         * `my_theme/`
-                              * [`_vars.scss`](#vars_scss)
-                              * [`_mixins.scss`](#mixins_scss)
-                    * [`_config.scss`](#config_scss)
-                    * [`_loader.scss`](#loader_scss)
-               * [`skeleton.scss`](#skeleton_scss)
+   * `source/`
+      * `images/`
+      * `js/`
+      * `sass/`
+         * [`skeleton.scss`](#skeleton_scss)
+         * `skeleton/`
+            * [`_config.scss`](#config_scss)
+            * [`_loader.scss`](#loader_scss)
+            * `themes/`
+               * `my_theme/`
+                  * [`_vars.scss`](#vars_scss)
+                  * [`_mixins.scss`](#mixins_scss)
 
 Command line guru? Follow the [cli guide](#cli_setup).
 
