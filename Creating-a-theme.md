@@ -1,103 +1,111 @@
-Skeleton Sass 2 introduces something that is new to Skeleton Sass altogether. Themes, like those in WordPress, are a way to skin what the user sees as well as extend the framework. Theme in Skeleton Sass act the same way.
+Themes in Skeleton Sass 3 enable you to extend and/or override the default behavior of Skeleton Sass without touching Skeleton Sass core code. Skeleton Sass 3 offers endpoints that truly allow you to have Skeleton Sass as a TPL (third-party library) in your project! Below we'll outline how to create a theme in Skeleton Sass 3.
 
-### Themes: What they are and what they aren't
-Before we dive into themes, we need to establish some parameters regarding what Skeleton Sass themes are and what they are not.
+Looking for [theme setup in Skeleton Sass 2](https://github.com/atomicpages/skeleton-sass/wiki/Creating-a-theme-in-Skeleton-Sass-2)?
 
-At the core, Skeleton Sass 2 has globally scopes variables, functions, and mixins as well as theme-scoped variables, functions and mixins. Themes are a way to separate the global layer and your hard work. The global layer exists as a backbone to your work by doing the heavy lifting such as generating grids, setting default colors, fonts, and more.
+For the purposes of this tutorial, we'll assume you have Skeleton Sass integrated into your project already. Don't have Skeleton Sass setup yet? [Learn how](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-for-first-time-use)!
 
-Themes contain three files that are imported by the theme `_loader.scss` partial. Here's the theme that is loaded out of the box:
+We'll assume the following app structure:
 
-```scss
-// Sphenoid is the default theme bundled with Skeleton Sass. Add your theme here!
+* `app/`
+   * `source/`
+      * `images/`
+      * `js/`
+      * `sass/`
+         * `skeleton.scss`
+         * `skeleton/`
+            * `_config.scss`
+            * `_loader.scss`
+            * `themes/`
+               * `my_theme/`
+                  * `_vars.scss`
+                  * `_mixins.scss`
 
-@import "sphenoid/vars";
-@import "sphenoid/base";
-@import "sphenoid/skeleton"; // Override manually if you wish to create your own grid
-```
+Creating a new theme that extends and/or overrides Skeleton Sass core themes is easier than before. Simply navigate to `app/source/sass/skeleton/themes` and create a new directory with the name of your theme. Add two new files:
 
-###### `sphenoid/_vars.scss`
-If a file that bridges our theme-scoped mixins, functions, and variables in addition to our global configuration variables, mixins, and functions.
+1. `_vars.scss` which will contain all of your custom, theme-scoped variables
+2. `_mixins.scss` which will contain all of your custom, theme-scoped mixins
 
-```scss
-@import "marrow/private";
-@import "marrow/public";
-@import "../../core/config"; // default dependencies
+#### What theme variables/mixins are provided to Themes?
+Skeleton Sass ships with two themes:
 
-$prefix-for-webkit:    true !default;
-$prefix-for-mozilla:   true !default;
-$prefix-for-microsoft: true !default;
-$prefix-for-opera:     true !default;
-$prefix-for-spec:      true !default;
-```
+1. [Fresh](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/fresh)
+2. [Sphenoid](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/sphenoid)
 
-The first two import statements
+Additional documentation:
 
-```scss
-@import "marrow/private";
-@import "marrow/public";
-```
+* [Mixins API](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List)
+* [Functions API](https://github.com/atomicpages/skeleton-sass/wiki/Functions-List)
 
-imports our local mixins and functions so they are available for our theme. `private` contains the logic layer of our functions and a mixins. `public` contains the public facing mixins and functions that combine the logic layer and some other goodies.
+### How do I override Skeleton Sass core and core theme variables in my theme(s)?
+In your own themes, you can override global variables on a per-theme basis as seen in the [fresh theme `_vars.scss`](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/fresh/_vars.scss). Some general guidelines to follow when using variables with Skeleton Sass themes:
 
-**Note:** the `marrow` folder can be called whatever you want in your own theme. We decided to keep the "skeleton" naming convention going for fun.
+<a name="four_rules"></a>
 
+1. Any variables that do not differ between themes should be placed in `_config.scss`
+2. Any new variables to be used across all themes (e.g. Font Awesome font path variable) should be placed in `_config.scss`
+3. Any new variables that differ from theme-to-theme should be place in the theme's respective `_vars.scss` file
+4. Any global or theme-scoped overrides that differ between themes should be place in the theme's respective `_vars.scss` file
 
-```scss
-@import "../../core/config"; // default dependencies
-```
+### How do I add my own global mixins and/or functions?
+Referring to the [four rules](#four_rules), ensure you want to create global mixins and/or functions.
 
-Is our third import statement. This imports our global variables, mixins, and functions so they are available to our theme.
+Although this is not explicitly addressed in the structure above, we should create some additional files in the `skeleton` directory:
 
-Lastly, we have a few theme variables:
+1. `_mixins.scss`
+2. `_functions.scss`
 
-```scss
-$prefix-for-webkit:    true !default;
-$prefix-for-mozilla:   true !default;
-$prefix-for-microsoft: true !default;
-$prefix-for-opera:     true !default;
-$prefix-for-spec:      true !default; // set all prefixes to false EXCEPT spec to disable all vendor prefixes
-```
+Once these files are created we need to add them to our `_loader.scss`
 
-These variables set the default vendor prefixes for our [`prefixr`](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List#prefixr) mixin. We intentionally left these settings for the theme because you, the theme author, may choose a different solution and want to easily turn all vendor prefixes off at the theme level rather than for _all_ themes.
+~~~scss
+// 1. core config and core config overrides
+@import "config";
 
-###### `sphenoid/_base.scss`
-The base file is the same as before. If you are new to Skeleton Sass then allow us to explain. The `_base.scss` partial contains the _main_ styles (e.g. buttons, input fields, preformatted text, block quotes, etc). Most of a theme edits and additions will happen in this file.
+// Adding new global mixins/functions
+@import "mixins";
+@import "functions";
 
-**Note:** this file is not meant to serve to store all specific styles for your website. This file should serve as a starting point for your project(s). In most cases, you might override background colors, font families, font sizes, and maybe a few additional selectors. This file needs to be general enough so it would apply to multiple websites that used this theme but specific enough that the entire site identity would change if your theme was not used.
+// ...
+~~~
 
-###### `sphenoid/_skeleton.scss`
-The `_skeleton.scss` partial is the same as before. If you are new to Skeleton Sass, this handles the grid portion of the framework. Skeleton Sass can exist without the base styles; however, the framework is _incomplete_ without the grid.
+### How do I add my own theme-scoped mixins? How about functions?
+Remember that `_mixins.scss` partial we created in `app/source/sass/skeleton/themes/my_theme`? Add your theme-scoped mixins here!
 
-**Note:** it should be _very_ rare that you need to change this file. All of the grid adjustments can be done in your global configuration file. If you are resolving an issue with the grid, be sure to submit a pull request.
+### How do I add new base styles without disturbing existing base styles?
+This can be done two ways:
 
-### Creating a Theme
-We can create a theme two ways:
+1. Create a `_base.scss` file in `app/source/sass/skeleton/themes/my_theme` and import the core theme's `_base.scss` partial. Be sure to update your `_loader.scss` to reference your `_base.scss` partial!
 
-* Automated creation
-* Manual creation
+     `app/source/sass/skeleton/themes/my_theme/_base.scss`
 
-#### Automated Creation
-Similar to the initial setup process, we have created a friendly ruby file that will aid you in creating a theme. Simply launch `bin/theme_setup.rb` from your console window and follow the prompts.
+     ~~~scss
+     @import "../../../../../../bower_components/skeleton-sass/skeleton/themes/fresh/base"; // '../' galore 👎 
+     ~~~
 
-###### A special note to Windows users
-If you have Ruby installed on your system then simply navigate to the `bin` directory and double click on `setup.rb`. Windows will automatically run the script for you and it will exit upon completion.
+     `app/source/sass/skeleton/_loader.scss`
 
-Upon completion, the script created a new folder with the name of your theme, copied some files over for you, and connected your theme to the rest of the script by editing the theme loader file. We still have some work to do though.
+     ~~~sass
+     // ...
+     // 4. import default theme styles
+     @import "themes/my_theme/base";
+     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
+     ~~~
 
-1. The script assumes that you don't want to override the grid. If you do, then see step 3 and 5 when they are relevant to the `_skeleton.scss` file.
-2. The theme setup script assumes you wish to use the project-level mixins and functions. If you wish you use third party scripts (e.g. Bourbon), you need to add those manually.
-3. We need to add our imports to 
+### How do I create my own base styles?
+Base styles are the dressings of a website. The base styles defined in each theme are the set of styles that dress components like navigation bars, body text, preformatted text, etc. Often, we'll want to grid capability of Skeleton Sass, but wish to use our own base styles. This can be done several ways. Let's look at some use cases:
 
-#### Manual Creation
-Unlike the setup process, the manual theme creation process is a little more arduous.
+1. I want to make slight modifications to a core theme's colors
 
-1. Navigate to `skeleton/themes/` and create a new folder as the name of your new theme
-2. Open your newly create theme folder and create a new folder called something along the lines of assets or includes. Install any third party Sass scripts (e.g. Bourbon), import the default [mixins](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List), or begin writing your own custom mixins/functions in this newly created directory.<br>**Note:** if you wish to use the mixins and functions bundled by default, import the following into a Sass partial file in the includes directory:<br><pre>@import "../../sphenoid/marrow/private";
-@import "../../sphenoid/marrow/public";</pre>
-3. Navigate back to the `themes` directory and open the `demo` folder. At minimum, we need to copy `_vars.scss` and `_base.scss` into our theme (Copy `_skeleton.scss` if you intend on adding functionality to the grid).
-4. Once copied, navigate back to our theme and open `_vars.scss`. Import any dependencies we have for our theme that we set in step 2 by replacing the following line with the appropriate imports<br><pre>// @import "my_folder/_foo.scss"; // import dependencies from a custom folder</pre>
-5. Navigate to the `themes` directory once more and open `_loader.scss` with your favorite text editor. We will see the following:<br><pre>@import "sphenoid/vars";
-@import "sphenoid/base";
-@import "sphenoid/skeleton"; // Override manually if you wish to create your own grid</pre>Replace `sphenoid` in the first two import statements with the name of your theme.<br>**Note:** if you imported `_skeleton.scss` be sure you change `sphenoid` in the last import as well.
+     This can often be done by changing the theme variables. We recommend looking at [the core variables](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/core/_config.scss) and override the ones you need.
 
-Congrats! You've created your first theme in Skeleton Sass! Start customizing away!
+2. I want to make some/many modifications to a core theme's base styles
+
+     Depending on the magnitude of the changes this can be done two ways:
+
+     1. Override the styles you want to in `skeleton.scss`
+          * Good for trivial changes that can't otherwise be accomplished by editing variable values
+     2. Copy and paste the core theme's `_base.scss` partial into `app/source/sass/skeleton/themes/my_theme/_base.scss` and be sure to update the reference to `_base.scss` in `_loader.scss`!
+          * Good for big changes
+
+### How do I use a customized Skeleton Sass grid?
+
+### How do I use another TPL grid with Skeleton Sass base styles? (e.g. Neat, Bootstrap, etc.)
