@@ -102,8 +102,7 @@ Now we need to populate the files appropriately. We'll begin with `_config.scss`
 
 This import statement imports the core Skeleton Sass config file where all of the config options live. Now we'll add content to `_loader.scss`
 
-<a name="loader_scss">`_loader.scss`</a>
-
+###### <a name="loader_scss">`_loader.scss`</a>
 **Note:** replace `bower_components` with `node_modules` if you are using NPM.
 
 ~~~scss
@@ -138,8 +137,7 @@ As mentioned above, this file serves as the conductor for Skeleton Sass. We use 
 5. In this section we have some flexibility. Sometimes we want to mix and match components. Maybe we want to use a different grid system. Maybe we want to use different base styles. With Skeleton Sass 3, you have a choice!
 6. Have other dependencies you want access to in `skeleton.scss`? Add them here!
 
-<a name="skeleton_scss">`skeleton.scss`</a>
-
+###### <a name="skeleton_scss">`skeleton.scss`</a>
 ~~~scss
 @import "skeleton/loader";
 
