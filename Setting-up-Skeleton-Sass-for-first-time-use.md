@@ -61,6 +61,8 @@ git clone https://github.com/atomicpages/skeleton-sass
 
 <a name="setup"></a>
 
+## Setup
+
 With Skeleton Sass 3 there are a myriad of ways you can integrate the platform into your project. We'll outline a way to separate your Skeleton Sass dependency from any other preexisting (or future) dependencies you may have in your project.
 
 For the purposes of this guide, we'll assume the following app structure:
