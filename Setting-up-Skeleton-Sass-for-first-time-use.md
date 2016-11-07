@@ -7,6 +7,8 @@ We can install Skeleton Sass three ways:
 
 Already got Skeleton Sass 3 installed? [Skip to setup](#setup).
 
+Looking for [Skeleton Sass 2](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-2-for-first-time-use)? 
+
 <a name="bower"></a>
 
 ### Bower
@@ -62,8 +64,7 @@ git clone https://github.com/atomicpages/skeleton-sass
 <a name="setup"></a>
 
 ## Setup
-
-With Skeleton Sass 3 there are a myriad of ways you can integrate the platform into your project. We'll outline a way to separate your Skeleton Sass dependency from any other preexisting (or future) dependencies you may have in your project.
+With Skeleton Sass 3 there are a myriad of ways you can integrate the platform into your project. We'll outline a way to separate your Skeleton Sass dependency from any other preexisting (or future) dependencies you may have in your project. The effort in setting up Skeleton Sass 3 is a bit more than Skeleton Sass 2, but is worth the extensibility!
 
 For the purposes of this guide, we'll assume the following app structure:
 
