@@ -7,7 +7,7 @@ At the core, Skeleton Sass 2 has globally scopes variables, functions, and mixin
 
 Themes contain three files that are imported by the theme `_loader.scss` partial. Here's the theme that is loaded out of the box:
 
-```
+```scss
 // Sphenoid is the default theme bundled with Skeleton Sass. Add your theme here!
 
 @import "sphenoid/vars";
@@ -18,12 +18,11 @@ Themes contain three files that are imported by the theme `_loader.scss` partial
 ###### `sphenoid/_vars.scss`
 If a file that bridges our theme-scoped mixins, functions, and variables in addition to our global configuration variables, mixins, and functions.
 
-```
+```scss
 @import "marrow/private";
 @import "marrow/public";
 @import "../../core/config"; // default dependencies
 
-// Yep, taken right from bourbon - https://github.com/thoughtbot/bourbon/blob/master/dist/settings/_prefixer.scss
 $prefix-for-webkit:    true !default;
 $prefix-for-mozilla:   true !default;
 $prefix-for-microsoft: true !default;
@@ -33,7 +32,7 @@ $prefix-for-spec:      true !default;
 
 The first two import statements
 
-```
+```scss
 @import "marrow/private";
 @import "marrow/public";
 ```
@@ -42,13 +41,16 @@ imports our local mixins and functions so they are available for our theme. `pri
 
 **Note:** the `marrow` folder can be called whatever you want in your own theme. We decided to keep the "skeleton" naming convention going for fun.
 
-	@import "../../core/config"; // default dependencies
+
+```scss
+@import "../../core/config"; // default dependencies
+```
 
 Is our third import statement. This imports our global variables, mixins, and functions so they are available to our theme.
 
 Lastly, we have a few theme variables:
 
-```
+```scss
 $prefix-for-webkit:    true !default;
 $prefix-for-mozilla:   true !default;
 $prefix-for-microsoft: true !default;
