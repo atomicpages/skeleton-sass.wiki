@@ -60,3 +60,102 @@ git clone https://github.com/atomicpages/skeleton-sass
 ~~~
 
 <a name="setup"></a>
+
+With Skeleton Sass 3 there are a myriad of ways you can integrate the platform into your project. We'll outline a way to separate your Skeleton Sass dependency from any other preexisting (or future) dependencies you may have in your project.
+
+For the purposes of this guide, we'll assume the following app structure:
+
+* `app/`
+     * `source/`
+          * `images/`
+          * `js/`
+          * `sass/`
+               * `skeleton/`
+                    * `themes/`
+                         * `my_theme/`
+                              * [`_vars.scss`](#vars_scss)
+                              * [`_mixins.scss`](#mixins_scss)
+                    * [`_config.scss`](#config_scss)
+                    * [`_loader.scss`](#loader_scss)
+               * [`skeleton.scss`](#skeleton_scss)
+
+Command line guru? Follow the [cli guide](#cli_setup).
+
+1. Inside of the `sass` folder create a folder named `skeleton` and a new file called `skeleton.scss`
+     * The `skeleton` directory will house all of our Skeleton Sass specific files and folders.
+     * The `skeleton.scss` file will load all of Skeleton Sass partials and bring all the pieces together in a public, compilable file.
+2. Inside of `skeleton` create a `themes` folder, `_config.scss` partial, and `_loader.scss` partial.
+     * The `themes` directory will hold all of our custom themes for the project
+     * `_config.scss` will contain all of our global overrides found in the Skeleton Sass core
+     * `_loader.scss` is the conductor and brings all of the individual pieces together in a single file
+3. Inside of `themes` create a folder with the name of your theme. Inside of this new theme folder, create two files:
+     1. `_vars.scss` which will contain all of your custom, theme-scoped variables
+     2. `_mixins.scss` which will contain all of your custom, theme-scoped mixins
+
+Now we need to populate the files appropriately. We'll begin with `_config.scss`
+
+###### <a name="config_scss">`config.scss`</a>
+~~~scss
+@import "../../../bower_components/skeleton-sass/skeleton/core/config"; // using bower
+@import "../../../node_modules/skeleton-sass/skeleton/core/config"; // using NPM
+~~~
+
+This import statement imports the core Skeleton Sass config file where all of the config options live. Now we'll add content to `_loader.scss`
+
+<a name="loader_scss">`_loader.scss`</a>
+
+**Note:** replace `bower_components` with `node_modules` if you are using NPM.
+
+~~~scss
+// 1. core config and core config overrides
+@import "config";
+
+// 2. import theme dependencies
+@import "../../../bower_components/normalize-scss/sass/normalize/import-now";
+
+// 3. import default theme variables
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/vars";
+
+// 4. import default theme overrides
+@import "themes/demo/vars";
+
+// 5. import default theme styles
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
+
+// 6. import extras to be used in skeleton.scss
+// @import "my/extra/_component.scss";
+~~~
+
+As mentioned above, this file serves as the conductor for Skeleton Sass. We use the power of variable overrides (not too far off from cascading in regular old CSS) in Sass compilers. Notice how we import all of our components:
+
+1. Import our custom config (which imports the core Skeleton Sass config file).
+     * **Note:** We should encapsulate the core config import to prevent accidental deletion of the import statement. This will cause a compilation error if the core import statement is missing.
+2. Import our theme dependencies
+     * The only dependency for the `fresh` theme is normalize.css, your theme may have additional dependencies which should be placed in this section.
+3. Most Skeleton Sass themes will be based on core themes. Import default theme variables provides us access to these core theme variables and mixins so we can use them in our own theme.
+4. Theme-scoped variable overrides are placed in this section
+5. In this section we have some flexibility. Sometimes we want to mix and match components. Maybe we want to use a different grid system. Maybe we want to use different base styles. With Skeleton Sass 3, you have a choice!
+6. Have other dependencies you want access to in `skeleton.scss`? Add them here!
+
+<a name="skeleton_scss">`skeleton.scss`</a>
+
+~~~scss
+@import "skeleton/loader";
+
+// Add custom styles here
+~~~
+
+At least, we reach the main file! So what's the purpose of this file anyway? `skeleton.scss` groups all of the dependencies into a single file. We can also add our very own custom styles in this file too! You can also leave this file as the entry point to your compiled Skeleton Sass grid and/or base styles while having your custom styles in a separate sass file.
+
+<a name="cli_setup"></a>
+
+##### CLI Setup
+~~~bash
+cd path/to/my_project
+mkdir -p source/sass/skeleton/themes/my_theme
+touch source/sass/skeleton.scss
+touch source/sass/skeleton/_config.scss source/sass/skeleton/_loader.scss
+touch source/sass/skeleton/themes/my_theme/_vars.scss
+touch source/sass/skeleton/themes/my_theme/_mixins.scss
+~~~
