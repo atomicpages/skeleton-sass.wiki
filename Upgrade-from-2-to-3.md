@@ -1,27 +1,22 @@
 Upgrading from Skelton Sass 3 is far more trivial than upgrading to Skeleton Sass 2, thankfully. In this guide, we'll outline the process of migrating all your code to use Skeleton Sass 3. Below is a brief outline of this guide:
 
 1. [Requirements](#requirements)
-2. [Goals of Skeleton Sass 3](#goals)
-3. [Using `bower` or `npm`](#pkgmgr)
-4. [Cloning the repo](#clone)
+2. [Using `bower` or `npm`](#pkgmgr)
+3. [Cloning the repo](#clone)
 
 <a name="requirements"></a>
 ### Requirements
 * Must be using Skeleton Sass 2.5 or greater (beta builds are fine)
 * Helpful if you're using `bower` or `npm` to manage your dependencies
 
-<a name="goals"></a>
-### Goals of Skeleton Sass 3
-The main goal of Skeleton Sass 3 is to completely decouple itself from your changes and other third party libraries that can be used in conjunction with Skeleton Sass 3. That being said, the mostly automated process introduced in Skeleton Sass 2 has been removed in favor of a more manual process at the cost of zero-risk updating.
-
 <a name="pkgmgr"></a>
-### Using `bower` or `npm`
+#### Using `bower` or `npm`
 If you use a package manager, then the process will be a bit easier than cloning the repo and handling updates that way. Regardless of project structure, however, the process is more or less the same.
 
 First and foremost, if any edits were made to the core of Skeleton Sass 2, these changes will be lost with the update. Fork and request your changes to be merged if they seem significant enough to benefit the entire community!
 
 #### Porting Themes to Skeleton Sass 3
-Any themes created with Skeleton Sass 2 can easily be moved over to Skeleton Sass 3! Back up the following:
+Any themes created with Skeleton Sass 2 can easily be moved over to Skeleton Sass 3! Back up the following files in Skeleton Sass 2:
 
 * `_MYProjectConfig.scss`
 * `skeleton.scss` (the former `skeleton_template.scss` file)
@@ -67,6 +62,16 @@ Once Skeleton Sass 3 has been installed, we're ready to migrate our backed up fi
 │       │       └── MY_THEME/
 │       └── skeleton.scss
 └
+~~~
+
+**Note:**
+
+For `npm` we'll have this structure:
+
+~~~
+├── node_modules
+│   ├── normalize-scss
+│   └── skeleton-sass-official
 ~~~
 
 Inside of your `source` directory create a `sass` directory. Inside of the `source/sass` directory create the following:
