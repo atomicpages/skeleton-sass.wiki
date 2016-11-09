@@ -100,7 +100,7 @@ Now we need to populate the files appropriately. We'll begin with `_config.scss`
 ###### <a name="config_scss">`config.scss`</a>
 ~~~scss
 @import "../../../bower_components/skeleton-sass/skeleton/core/config"; // using bower
-@import "../../../node_modules/skeleton-sass/skeleton/core/config"; // using NPM
+@import "../../../node_modules/skeleton-sass-official/skeleton/core/config"; // using NPM
 ~~~
 
 This import statement imports the core Skeleton Sass config file where all of the config options live. Now we'll add content to `_loader.scss`
