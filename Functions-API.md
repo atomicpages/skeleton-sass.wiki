@@ -1,3 +1,10 @@
+## IMPORTANT
+Skeleton Sass API Docs have been moved: [https://atomicpages.github.io/skeleton-sass/docs/index.html](https://atomicpages.github.io/skeleton-sass/docs/index.html)
+
+Leaving the docs below for historical value for earlier revisions.
+
+----
+
 Skeleton Sass comes with a few useful functions that help with various tasks. Below is a list of all functions and their signatures in the following format: `return name ( required [ optional: type ]* )`
 
 * [`string numToString ( number $int )`](#num-to-string)
