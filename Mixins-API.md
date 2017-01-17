@@ -1,3 +1,10 @@
+## IMPORTANT
+Skeleton Sass API Docs have been moved: [https://atomicpages.github.io/skeleton-sass/docs/index.html](https://atomicpages.github.io/skeleton-sass/docs/index.html)
+
+Leaving the docs below for historical value for earlier revisions.
+
+----
+
 Skeleton Sass is populated with plenty of helpful mixins that make writing custom styles less of a pain. Below is a list of all the global and project-scoped mixins with their respective signature that are bundled with Skeleton Sass.
 
 * Global Mixins &ndash; included in all themes located in `skeleton/core/_mixins.scss`
