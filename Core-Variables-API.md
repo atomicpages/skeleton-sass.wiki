@@ -1,3 +1,10 @@
+## IMPORTANT
+Skeleton Sass API Docs have been moved: [https://atomicpages.github.io/skeleton-sass/docs/index.html](https://atomicpages.github.io/skeleton-sass/docs/index.html)
+
+Leaving the docs below for historical value for earlier revisions.
+
+----
+
 ~~~scss
 // background vars
 $background-color: #fff !global; // default background color
