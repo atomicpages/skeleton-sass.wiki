@@ -122,8 +122,8 @@ This import statement imports the core Skeleton Sass config file where all of th
 @import "themes/demo/vars";
 
 // 5. import default theme styles
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/include_components"; // renamed from base in version 3.1
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/grid"; // renamed from skeleton in version 3.1
 
 // 6. import extras to be used in skeleton.scss
 // @import "my/extra/_component.scss";
@@ -137,7 +137,7 @@ As mentioned above, this file serves as the conductor for Skeleton Sass. We use 
      * The only dependency for the `fresh` theme is normalize.css, your theme may have additional dependencies which should be placed in this section.
 3. Most Skeleton Sass themes will be based on core themes. Import default theme variables provides us access to these core theme variables and mixins so we can use them in our own theme.
 4. Theme-scoped variable overrides are placed in this section
-5. In this section we have some flexibility. Sometimes we want to mix and match components. Maybe we want to use a different grid system. Maybe we want to use different base styles. With Skeleton Sass 3, you have a choice!
+5. In this section we have some flexibility. Sometimes we want to mix and match components. Maybe we want to use a different grid system. Maybe we want to use different base styles. With Skeleton Sass 3, you have a choice! You can even include the components you want, and exclude the ones you don't starting with Skeleton Sass 3.1!
 6. Have other dependencies you want access to in `skeleton.scss`? Add them here!
 
 ###### <a name="skeleton_scss">`skeleton.scss`</a>
