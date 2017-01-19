@@ -14,7 +14,7 @@ Themes in Skeleton Sass 3 enable you to extend and/or override the default behav
 
 Looking for [theme setup in Skeleton Sass 2](https://github.com/atomicpages/skeleton-sass/wiki/Creating-a-theme-in-Skeleton-Sass-2)?
 
-For the purposes of this tutorial, we'll assume you have Skeleton Sass integrated into your project already. Don't have Skeleton Sass setup yet? [Learn how](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-for-first-time-use)!
+For the purposes of this tutorial, we'll assume you have Skeleton Sass 3.1+ integrated into your project already. Don't have Skeleton Sass setup yet? [Learn how](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-for-first-time-use)!
 
 We'll assume the following app structure:
 
@@ -42,12 +42,12 @@ Creating a new theme that extends and/or overrides Skeleton Sass core themes is 
 Skeleton Sass ships with two themes:
 
 1. [Fresh](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/fresh)
-2. [Sphenoid](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/sphenoid)
+2. [Original](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/original)
+3. [Wing](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/wing)
 
 Additional documentation:
 
-* [Mixins API](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-List)
-* [Functions API](https://github.com/atomicpages/skeleton-sass/wiki/Functions-List)
+* [API Docs](https://atomicpages.github.io/skeleton-sass/docs/index.html)
 
 <a name="override_core"></a>
 ### How do I override Skeleton Sass core and core theme variables in my theme(s)?
@@ -55,7 +55,7 @@ In your own themes, you can override global variables on a per-theme basis as se
 
 <a name="four_rules"></a>
 
-1. Any variables that do not differ between themes should be placed in `_config.scss`
+1. Any variables where identifiers do not differ between themes, but are consumed by _most_ themes should be placed in `_config.scss`
 2. Any new variables to be used across all themes (e.g. Font Awesome font path variable) should be placed in `_config.scss`
 3. Any new variables that differ from theme-to-theme should be place in the theme's respective `_vars.scss` file
 4. Any global or theme-scoped overrides that differ between themes should be place in the theme's respective `_vars.scss` file
@@ -90,34 +90,32 @@ Remember that `_mixins.scss` partial we created in `app/source/sass/skeleton/the
 ### How do I add new base styles without disturbing existing base styles?
 This can be done two ways:
 
-1. Create a `_base.scss` file in `app/source/sass/skeleton/themes/my_theme` and import the core theme's `_base.scss` partial. Be sure to update your `_loader.scss` to reference your `_base.scss` partial!
+1. Create a new partial `_include_components.scss` in `app/source/sass/skeleton/themes/my_theme`
+2. Create a directory called `components` in `app/source/sass/skeleton/themes/my_theme`
+3. Add your new components in the `components` directory
+4. Import an existing theme's components or `_include_components.scss` partial.
 
-     `app/source/sass/skeleton/themes/my_theme/_base.scss`
+#### Including All Components from a Single Theme
 
-     ~~~scss
-     @import "../../../../../../bower_components/skeleton-sass/skeleton/themes/fresh/base"; // '../' galore 👎 
-     ~~~
+~~~scss
+@import "path/to/bower_components/skeleton-sass-official/themes/fresh/include_components";
 
-     `app/source/sass/skeleton/_loader.scss`
+// Adding my custom components
+@import "components/_custom_component.scss";
+~~~
 
-     ~~~scss
-     // ...
-     // 4. import default theme styles
-     @import "themes/my_theme/base";
-     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
-     ~~~
+#### Mixing Components from Various Themes
+~~~scss
+@import "path/to/bower_components/skeleton-sass/themes/fresh/components/base";
+@import "path/to/bower_components/skeleton-sass/themes/fresh/components/buttons";
+@import "path/to/bower_components/skeleton-sass/themes/fresh/components/typography";
 
-2. Create a `_base.scss` file in `app/source/sass/skeleton/themes/my_theme` and modify your `_loader.scss` file to resemble this:
+@import "path/to/bower_components/skeleton-sass/themes/original/components/lists";
 
-   ~~~scss
-     // ...
-     // 4. import default theme styles
-     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
-     @import "themes/my_theme/base";
-     @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton";
-     ~~~
+@import "path/to/bower_components/skeleton-sass/themes/wing/components/forms";
 
-     **Note:** This assumes you are not _overriding_ base styles. Although, this would work for overriding styles, it will lead to clutter in your compiled `skeleton.css` file.
+@import "components/_custom_component.scss";
+~~~
 
 <a name="new_base"></a>
 ### How do I create my own base styles?
@@ -127,14 +125,33 @@ Base styles are the dressings of a website. The base styles defined in each them
 
      This can often be done by changing the theme variables. We recommend looking at [the core variables](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/core/_config.scss) and override the ones you need.
 
-2. I want to make some/many modifications to a core theme's base styles
+2. I want to make some/many modifications to a core theme's base styles. We have two cases:
+     1. Some big-ish changes
 
-     Depending on the magnitude of the changes this can be done two ways:
+          If overriding a particular component is require (e.g. changing link styles or changing how forms look) then we can include all _other_ components we wish to use from a core theme and implement a custom component. Here's an example in your `_include_components.scss`:
 
-     1. Override the styles you want to in `skeleton.scss`
-          * Good for trivial changes that can't otherwise be accomplished by editing variable values
-     2. Copy and paste the core theme's `_base.scss` partial into `app/source/sass/skeleton/themes/my_theme/_base.scss` and be sure to update the reference to `_base.scss` in `_loader.scss`!
-          * Good for big changes
+          ~~~scss
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/normalize";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/base";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/buttons";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/typography";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/utils";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/misc";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/forms";
+          @import "path/to/bower_components/skeleton-sass/themes/fresh/components/tables";
+
+          @import "components/links"; // my custom links component
+          ~~~
+
+     2. Many big-ish changes/Complete overhaul
+
+          Changes of this magnitude can be done much the same way aforementioned, but with one major difference: copy core components into your own `components` folder. Here's a simple shell script to illustrate:
+
+          ~~~bash
+          cp -R path/to/bower_components/skeleton-sass/themes/fresh/components/* path/to/my_theme/components/.
+          ~~~
+
+          As in your `_include_components.scss` partial, import all of the components (or copy over this file from the core theme too).
 
 <a name="custom_grid"></a>
 ### How do I use a customized Skeleton Sass grid?
@@ -146,12 +163,12 @@ In the event the core Skeleton Sass grid is lacking something you need, the best
 ### How do I use another TPL grid with Skeleton Sass base styles? (e.g. Neat, Bootstrap, etc.)
 Skeleton Sass lacking something that another TPL has? First and foremost, feel free to implement the feature in Skeleton Sass and submit a [pull request](https://github.com/atomicpages/skeleton-sass/pulls)!
 
-Don't feel like it's a good fit for Skeleton Sass? No worries, we'll trust your instincts! Integrating TPLs into Skeleton Sass 3 is easy. Simply include the TPL in the `_loader.scss` file if you plan to use within your Skeleton Sass theme. If it's something totally separate like a different grid system then you can remove the grid reference in `_loader.scss`:
+Don't feel like it's a good fit for Skeleton Sass? No worries, trust your instincts! Integrating TPLs into Skeleton Sass 3 is easy. Simply include the TPL in the `_loader.scss` file if you plan to use within your Skeleton Sass theme. If it's something totally separate like a different grid system then you can remove the grid reference in `_loader.scss`:
 
 ~~~scss
 // 5. import default theme styles
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/base";
-// @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/skeleton"; // remove me
+@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/include_components";
+// @import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/grid"; // remove me
 ~~~
 
 From there you can add your grid as you see fit outside of the `skeleton/` directory.
@@ -175,9 +192,11 @@ From there, we have access to these items inside of `app/source/sass/skeleton/sk
 
 <a name="overriding_mixins"></a>
 ### How to Override core mixins/functions?
-Unfortunately, Sass 3.4 provides no way to overload/override mixins or functions. The best we can do is to define our own mixins/functions with a similar name do one of two things:
+Unfortunately, Sass 3.4 provides no way to overload/override mixins or functions, but not all is lost! We can:
 
 1. Call the underlying mixin/functions you wish to override and append/modify output
 2. Replicate the logic of the core mixin/function and make changes. Update references to use the new mixin/function in:
-     1. `_base.scss` your base styles and/or
-     2. `_skeleton.scss` your grid
+     1. `_include_components.scss` your base styles and/or
+     2. `_grid.scss` your grid
+3. Copy and paste core _theme_ mixins/functions into our own `mixins` folder in our theme, and make amendments
+     * **Note:** make sure references to the old theme mixins/functions have been removed
