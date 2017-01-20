@@ -8,10 +8,11 @@ Skeleton Sass aims to provide you with a solid platform to build responsive and 
 * [Skeleton Sass 2+](https://atomicpages.github.io/skeleton-sass/)
 * [Skeleton Sass 1](http://atomicpages.github.io/skeleton-sass/v1/)
 
-### API References
-* [Mixins API](https://github.com/atomicpages/skeleton-sass/wiki/Mixins-API)
-* [Functions API](https://github.com/atomicpages/skeleton-sass/wiki/Functions-API)
-* [Core Variables API](https://github.com/atomicpages/skeleton-sass/wiki/Core-Variables-API)
+### API Reference
+* [Core Mixins API](https://atomicpages.github.io/skeleton-sass/docs/index.html#core-mixin)
+* [Core Functions API](https://atomicpages.github.io/skeleton-sass/docs/index.html#core-function)
+* [Core Variables API](https://atomicpages.github.io/skeleton-sass/docs/index.html#core-variable)
+* [Theme Mixins API](https://atomicpages.github.io/skeleton-sass/docs/index.html#theme-mixin)
 
 ### Guides
 * [Installing Sass](https://github.com/atomicpages/skeleton-sass/wiki/Installing-Sass)
