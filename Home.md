@@ -19,6 +19,7 @@ Skeleton Sass aims to provide you with a solid platform to build responsive and 
 * [Setting up Skeleton Sass for first time use](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-for-first-time-use)
 * [Creating a theme](https://github.com/atomicpages/skeleton-sass/wiki/Creating-a-theme)
 * [Upgrading from Skeleton Sass 2 to Skeleton Sass 3](https://github.com/atomicpages/skeleton-sass/wiki/Upgrade-from-2-to-3)
+* [Integrating Skeleton Sass into Dev Workflows](https://github.com/atomicpages/skeleton-sass/wiki/Workflows)
 
 ### Legacy Docs
 * [Setting up Skeleton Sass 2 for first time use](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-2-for-first-time-use)
