@@ -51,7 +51,8 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
            .pipe(gulp.dest('target'));
    });
    ```
-   
+
+3. Create `skeleton.scss` source file
    From here we create our `skeleton.scss` source file:
 
    ```scss
@@ -71,3 +72,11 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
 
    // Import everything else below this line...
    ```
+4. Build
+   We're ready to build!
+
+   ```bash
+   gulp build:sass
+   ```
+
+   After executing this command we should see a new `target` directory that contains our compiled `sass` source
