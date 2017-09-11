@@ -80,3 +80,97 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
    ```
 
    After executing this command we should see a new `target` directory that contains our compiled `sass` source
+
+<a name="rollup"></a>
+### Rollup
+
+Rollup.js is a modern-day module bundler that is similar to webpack. This allows us to create dynamic applications and import our resources into frameworks like Vue.js, React.js, or Angular.js using `import` semantics.
+
+Rollup.js is _not_ gulp. It will *not* automate your development workflow; however, it will integrate it into our development workflow.
+
+1.  Project Structure
+
+    ```bash
+    .
+    ├── package.json
+    ├── rollup.config.js
+    └── source
+        ├── app.js
+        └── sass
+        	└── skeleton.scss
+    ```
+
+2.  Install Dependencies
+
+    ```bash
+    npm init -y
+    npm i gulp node-sass rollup rollup-plugin-sass
+    touch rollup.config.js
+    ```
+
+3.  Write the Config File
+
+    ```javascript
+    import sass from 'rollup-plugin-sass';
+
+    export default {
+        input: 'source/app.js',
+      	output: {
+            file: 'build/bundle.js',
+          	format: 'cjs'
+        },
+        plugins: [sass({
+            output: 'build/bundle.css'
+        })]
+    };
+    ```
+
+4.  Create `app.js` file
+
+    ```javascript
+    import './sass/skeleton.scss';
+
+    // do stuff...
+    ```
+
+5.  Build
+
+    Let's build by command line first:
+
+    ```bash
+    ./node_modules/.bin/rollup -c
+    ```
+
+    Check out `build` and you'll see two files:
+
+    1.  `bundle.js`
+    2.  `bundle.css`
+
+6.  Build with Gulp
+
+    Don't want to build via command line? Not to worry. Let's modify our `gulpfile.js` a bit:
+
+    ```javascript
+    const path = require('path');
+    const gulp = require('gulp');
+    const rollup = require('rollup');
+    const rollupSassPlugin = require('rollup-plugin-sass');
+
+    const SKELETON_SASS_PATH = path.join(__dirname, 'node_modules/skeleton-sass-official/skeleton/**/*');
+
+    gulp.task('build', async function () {
+    	const bundle = await rollup.rollup({
+    		input: './source/app.js',
+    		plugins: [require('rollup-plugin-sass')({ output: 'build/bundle.css' })]
+    	});
+
+    	await bundle.write({
+    		file: './build/bundle.js',
+    		format: 'cjs',
+    		name: 'library',
+    		sourcemap: true
+    	});
+    });
+    ```
+
+    Viola! Gulp.js + Rollup.js building our `scss` files!
