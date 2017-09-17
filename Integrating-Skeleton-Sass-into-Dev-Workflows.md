@@ -36,7 +36,7 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
    ```javascript
    gulp.task('copy', function () {
        return gulp.src(SKELETON_SASS_PATH)
-     	   .pipe(gulp.dest('source/tpls/skeleton-sass'));
+           .pipe(gulp.dest('source/tpls/skeleton-sass'));
    });
    ```
 
@@ -97,7 +97,7 @@ Rollup.js is _not_ gulp. It will *not* automate your development workflow; howev
     └── source
         ├── app.js
         └── sass
-        	└── skeleton.scss
+            └── skeleton.scss
     ```
 
 2.  Install Dependencies
@@ -115,9 +115,9 @@ Rollup.js is _not_ gulp. It will *not* automate your development workflow; howev
 
     export default {
         input: 'source/app.js',
-      	output: {
+        output: {
             file: 'build/bundle.js',
-          	format: 'cjs'
+            format: 'cjs'
         },
         plugins: [sass({
             output: 'build/bundle.css'
@@ -159,18 +159,139 @@ Rollup.js is _not_ gulp. It will *not* automate your development workflow; howev
     const SKELETON_SASS_PATH = path.join(__dirname, 'node_modules/skeleton-sass-official/skeleton/**/*');
 
     gulp.task('build', async function () {
-    	const bundle = await rollup.rollup({
-    		input: './source/app.js',
-    		plugins: [require('rollup-plugin-sass')({ output: 'build/bundle.css' })]
-    	});
+        const bundle = await rollup.rollup({
+            input: './source/app.js',
+            plugins: [require('rollup-plugin-sass')({ output: 'build/bundle.css' })]
+        });
 
-    	await bundle.write({
-    		file: './build/bundle.js',
-    		format: 'cjs',
-    		name: 'library',
-    		sourcemap: true
-    	});
+        await bundle.write({
+            file: './build/bundle.js',
+            format: 'cjs',
+            name: 'library',
+            sourcemap: true
+        });
     });
     ```
 
     Viola! Gulp.js + Rollup.js building our `scss` files!
+
+    <a name="webpack"></a>
+
+    ### Webpack
+
+    Webpack is argubly the leader in modern web tooling. It allows us to bundle nearly everything into small bundles we can import into react, angular, vue, and other front-end frameworks.
+
+    Like rollup.js, webpack can be integrated into a gulp workflow via plugin: [gulp-webpack](https://www.npmjs.com/package/gulp-webpack).
+
+    1.  Project Structure
+
+        ```bash
+        .
+        ├── package.json
+        ├── webpack.config.js
+        └── source
+            ├── app.js
+            └── sass
+                └── skeleton.scss
+        ```
+
+    2.  Install Dependencies
+
+        ```bash
+        yarn init -y
+        yarn add webpack style-loader css-loader sass-loader --dev
+        ```
+
+    3.  Write a Config File
+
+        ```javascript
+        const webpack = require('webpack');
+        const path = require('path');
+
+        module.exports = {
+            entry: './source/app.js',
+            output: {
+                path: path.resolve('build'),
+                filename: 'index_bundle.js'
+            },
+            module: {
+                loaders: [
+                    {
+                        test: /\.s[ac]ss$/, // import css from 'foo.less';
+                        use: [
+                            'style-loader', // creates <style> nodes from JS strings
+                            'css-loader', // converts CSS inot CommonJS
+                            'sass-loader' // compiles Sass to CSS
+                        ]
+                    }
+                ]
+            },
+            devtool: 'inline-source-map'
+        };
+        ```
+
+    4.  Build
+
+        ```bash
+        ./node_modules/.bin/webpack --progress
+        ```
+
+        Done! Webpack is now building our `.sass` and `.scss` files!
+
+    5.  Production Ready
+
+        If we want to use Skeleton Sass in production with webpack, we need some modifications as we don't want our styles to be dependent on `.js` source. Let's create a new production config file:
+
+        ```bash
+        cp webpack.config.js webpack.prod.config.js
+        ```
+
+        we need to add another plugin:
+
+        ```bash
+        yarn add extract-text-webpack-plugin --dev
+        ```
+
+        ​
+
+        let's revise now:
+
+        ```javascript
+        const webpack = require('webpack');
+        const path = require('path');
+        const ExtractTextPlugin = require('extract-text-webpack-plugin');
+
+        const extractSass = new ExtractTextPlugin({
+            filename: '[name].[contenthash].css',
+            disable: process.env.NODE_ENV === 'development'
+        });
+
+        module.exports = {
+            entry: './source/app.js',
+            output: {
+                path: path.resolve('build'),
+                filename: 'index_bundle.js'
+            },
+            module: {
+                rules: [
+                    {
+                        test: /\.scss$/,
+                        use: extractSass.extract({
+                            use: [{
+                                loader: 'css-loader'
+                            }, {
+                                loader: 'sass-loader'
+                            }],
+                            // use style-loader in development
+                            fallback: 'style-loader'
+                        })
+                    }
+                ]
+            },
+            devtool: 'inline-source-map',
+            plugins: [ extractSass ]
+        };
+        ```
+
+        <sup>source from [style-loader repo](https://github.com/webpack-contrib/sass-loader)</sup>
+
