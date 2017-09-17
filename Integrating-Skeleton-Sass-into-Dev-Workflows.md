@@ -251,7 +251,8 @@ Like rollup.js, webpack can be integrated into a gulp workflow via plugin: [gulp
 
     ```bash
     yarn add extract-text-webpack-plugin --dev
-    ```    ​
+    ```
+
 
     let's revise now:
 
@@ -292,3 +293,4 @@ Like rollup.js, webpack can be integrated into a gulp workflow via plugin: [gulp
     ```
 
     <sup>source from [style-loader repo](https://github.com/webpack-contrib/sass-loader)</sup>
+
