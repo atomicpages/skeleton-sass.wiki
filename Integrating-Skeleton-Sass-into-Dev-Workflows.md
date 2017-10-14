@@ -35,8 +35,8 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
 
     ```javascript
     gulp.task('copy', function () {
-    return gulp.src(SKELETON_SASS_PATH)
-    .pipe(gulp.dest('source/tpls/skeleton-sass'));
+        return gulp.src(SKELETON_SASS_PATH)
+        .pipe(gulp.dest('source/tpls/skeleton-sass'));
     });
     ```
 
@@ -44,11 +44,11 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
 
     ```javascript
     gulp.task('build:sass', function () {
-    return gulp.src('source/sass/**/*')
-    .pipe(sourcemaps.init())
-    .pipe(sass().on('error', sass.logError))
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('target'));
+        return gulp.src('source/sass/**/*')
+            .pipe(sourcemaps.init())
+            .pipe(sass().on('error', sass.logError))
+            .pipe(sourcemaps.write())
+            .pipe(gulp.dest('target'));
     });
     ```
 
