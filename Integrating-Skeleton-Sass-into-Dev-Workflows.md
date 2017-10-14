@@ -36,7 +36,7 @@ Gulp is a workflow automation plugin powered by Node.js streams and a great alte
     ```javascript
     gulp.task('copy', function () {
         return gulp.src(SKELETON_SASS_PATH)
-        .pipe(gulp.dest('source/tpls/skeleton-sass'));
+            .pipe(gulp.dest('source/tpls/skeleton-sass'));
     });
     ```
 
@@ -115,14 +115,14 @@ Rollup.js is _not_ gulp. It will *not* automate your development workflow; howev
     import sass from 'rollup-plugin-sass';
 
     export default {
-    input: 'source/app.js',
-    output: {
-    file: 'build/bundle.js',
-    format: 'cjs'
-    },
-    plugins: [sass({
-    output: 'build/bundle.css'
-    })]
+        input: 'source/app.js',
+        output: {
+            file: 'build/bundle.js',
+            format: 'cjs'
+        },
+        plugins: [
+            sass({ output: 'build/bundle.css' })
+        ]
     };
     ```
 
