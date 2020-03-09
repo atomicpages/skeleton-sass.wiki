@@ -1,3 +1,5 @@
+> NOTE Since skeleton-sass-official 4.x bower is no longer supported. Please move to NPM.
+
 Skeleton Sass requires minimal changes to ensure your local configurations, mixins, functions, etc are not modified when upgrading Skeleton Sass with bower.
 
 ## Installing Skeleton Sass with Bower
