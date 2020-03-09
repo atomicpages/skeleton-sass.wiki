@@ -9,27 +9,6 @@ Already got Skeleton Sass installed? [Skip to setup](#setup).
 
 Looking for [Skeleton Sass 2](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-2-for-first-time-use)? 
 
-<a name="bower"></a>
-
-### Bower
-1. Ensure [bower is installed](#install_bower)
-2. Open your command line/terminal window and issue the following commands:
-
-~~~bash
-cd path/to/my_project
-bower install --save-dev skeleton-sass-official
-~~~
-
-<a name="install_bower"></a>
-
-##### Installing bower
-1. Install [node.js](https://nodejs.org/)
-2. Open your console and issue the following command:
-
-~~~bash
-npm install --global bower
-~~~
-
 <a name="npm"></a>
 
 ### NPM
