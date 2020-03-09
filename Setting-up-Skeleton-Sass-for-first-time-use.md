@@ -1,11 +1,11 @@
 ### Installing Skeleton Sass as a Dependency
 We can install Skeleton Sass three ways:
 
-1. [`bower`](#bower)
+1. ~~[`bower`](#bower)~~ bower is deprecated
 2. [`npm`](#npm)
 3. [`git`](#git)
 
-Already got Skeleton Sass 3 installed? [Skip to setup](#setup).
+Already got Skeleton Sass installed? [Skip to setup](#setup).
 
 Looking for [Skeleton Sass 2](https://github.com/atomicpages/skeleton-sass/wiki/Setting-up-Skeleton-Sass-2-for-first-time-use)? 
 
@@ -74,7 +74,7 @@ For the purposes of this guide, we'll assume the following app structure:
       * `js/`
       * `sass/`
          * [`skeleton.scss`](#skeleton_scss)
-         * `skeleton/`
+         * `src/`
             * [`_config.scss`](#config_scss)
             * [`_loader.scss`](#loader_scss)
             * `themes/`
@@ -99,31 +99,29 @@ Now we need to populate the files appropriately. We'll begin with `_config.scss`
 
 ###### <a name="config_scss">`config.scss`</a>
 ~~~scss
-@import "../../../bower_components/skeleton-sass/skeleton/core/config"; // using bower
-@import "../../../node_modules/skeleton-sass-official/skeleton/core/config"; // using NPM
+@import "../../../node_modules/skeleton-sass-official/src/core/config"; // using NPM
 ~~~
 
 This import statement imports the core Skeleton Sass config file where all of the config options live. Now we'll add content to `_loader.scss`
 
 ###### <a name="loader_scss">`_loader.scss`</a>
-**Note:** replace `bower_components` with `node_modules` if you are using NPM.
 
 ~~~scss
 // 1. core config and core config overrides
 @import "config";
 
 // 2. import theme dependencies
-@import "../../../bower_components/normalize-scss/sass/normalize/import-now";
+@import "../../../node_modules/normalize-scss/sass/normalize/import-now";
 
 // 3. import default theme variables
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/vars";
+@import "../../../node_modules/skeleton-sass-official/src/themes/fresh/vars";
 
 // 4. import default theme overrides
 @import "themes/demo/vars";
 
 // 5. import default theme styles
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/include_components"; // renamed from base in version 3.1
-@import "../../../bower_components/skeleton-sass/skeleton/themes/fresh/grid"; // renamed from skeleton in version 3.1
+@import "../../../node_modules/skeleton-sass-official/src/themes/fresh/include_components"; // renamed from base in version 3.1
+@import "../../../node_modules/skeleton-sass-official/src/themes/fresh/grid"; // renamed from skeleton in version 3.1
 
 // 6. import extras to be used in skeleton.scss
 // @import "my/extra/_component.scss";
@@ -152,11 +150,11 @@ At least, we reach the main file! So what's the purpose of this file anyway? `sk
 <a name="cli_setup"></a>
 
 ##### CLI Setup
-~~~bash
+```sh
 cd path/to/my_project
 mkdir -p source/sass/skeleton/themes/my_theme
 touch source/sass/skeleton.scss
-touch source/sass/skeleton/_config.scss source/sass/skeleton/_loader.scss
-touch source/sass/skeleton/themes/my_theme/_vars.scss
-touch source/sass/skeleton/themes/my_theme/_mixins.scss
-~~~
+touch source/sass/src/_config.scss source/sass/skeleton/_loader.scss
+touch source/sass/src/themes/my_theme/_vars.scss
+touch source/sass/src/themes/my_theme/_mixins.scss
+```
