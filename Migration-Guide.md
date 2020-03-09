@@ -21,7 +21,7 @@ yarn add normalize-scss --dev
 
 ## 2.x to 3.x
 
-Skeleton Sass 3 is decently compatible to the 2.x series, but requires some manual labor (i.e. copy and pasting multiple files to the 2.x series).
+Skeleton Sass 3 is decently compatible to the 2.x series, but requires some manual labor (i.e. copy and pasting multiple files to the 2.x series). See https://github.com/atomicpages/skeleton-sass/wiki/Upgrade-from-2-to-3
 
 ## 1.x to 2.x
 
