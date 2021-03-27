@@ -39,11 +39,11 @@ Creating a new theme that extends and/or overrides Skeleton Sass core themes is 
 
 <a name="shipped_vt"></a>
 #### What theme variables/mixins are provided to Themes?
-Skeleton Sass ships with two themes:
+Skeleton Sass ships with two three:
 
-1. [Fresh](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/fresh)
-2. [Original](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/original)
-3. [Wing](https://github.com/atomicpages/skeleton-sass/blob/master/skeleton/themes/wing)
+1. [Fresh](https://github.com/atomicpages/skeleton-sass/tree/master/src/themes/fresh)
+2. [Original](https://github.com/atomicpages/skeleton-sass/tree/master/src/themes/original)
+3. [Wing](https://github.com/atomicpages/skeleton-sass/tree/master/src/themes/wing)
 
 Additional documentation:
 
